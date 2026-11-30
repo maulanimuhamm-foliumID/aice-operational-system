@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -138,13 +139,11 @@
         </header>
 
         <main class="max-w-3xl mx-auto p-4 space-y-4">
-            <!-- COMPACT 5-ROW FORM LAYOUT -->
             <section class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-2">
                 <h2 class="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b pb-1.5">
                     <i data-lucide="store" class="w-3.5 h-3.5 text-rose-600"></i> Informasi Audit & Toko
                 </h2>
                 <div class="space-y-2 text-xs">
-                    <!-- Baris 1: Hari Kunjungan | Tanggal Bulan Tahun (Waktu Sistem) -->
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] text-slate-500 mb-0.5">Hari Kunjungan *</label>
@@ -159,7 +158,6 @@
                         </div>
                     </div>
 
-                    <!-- Baris 2: Harian Ke & Minggu Ke -->
                     <div class="grid grid-cols-2 gap-2">
                         <div class="flex items-center gap-1 bg-slate-50 border rounded px-2 py-1">
                             <span class="text-[10px] text-slate-500">Harian Ke-</span>
@@ -171,7 +169,6 @@
                         </div>
                     </div>
 
-                    <!-- Baris 3: Area (Kode Area) | Nama Sales -->
                     <div class="grid grid-cols-2 gap-2">
                         <div>
                             <label class="block text-[10px] text-slate-500 mb-0.5">Kode Area *</label>
@@ -189,7 +186,6 @@
                         </div>
                     </div>
 
-                    <!-- Baris 4: Kode Toko (Kompak ~8 karakter) | Nama Toko (Lebar luas) | IDN Freezer -->
                     <div class="grid grid-cols-[90px_2fr_1.2fr] gap-2">
                         <div>
                             <label class="block text-[10px] text-slate-500 mb-0.5">Kode Toko</label>
@@ -205,7 +201,6 @@
                         </div>
                     </div>
 
-                    <!-- Baris 5: Keterangan Toko (Lebar penuh, dengan font tebal dan jelas, warna hijau) -->
                     <div>
                         <label class="block text-[10px] text-slate-500 mb-0.5">Keterangan Toko</label>
                         <input type="text" id="store-status" value="BUKA" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-2 text-sm font-bold text-emerald-600 bg-emerald-50 text-center uppercase outline-none">
@@ -275,7 +270,7 @@
             <section id="tab-audit" class="space-y-4 hidden">
                 <div class="bg-white p-3 rounded-xl shadow border border-slate-200 space-y-2">
                     <h3 class="font-bold text-xs border-b pb-1.5 mb-1 flex items-center gap-1"><i data-lucide="camera" class="w-3.5 h-3.5 text-rose-600"></i> Foto Audit Satuan (Tanpa Grid)</h3>
-                    <p class="text-[10px] text-slate-500 mb-2">Setiap foto otomatis dilengkapi cap waktu (*timestamp*).</p>
+                    <p class="text-[10px] text-slate-500 mb-2">Setiap foto otomatis dilengkapi cap waktu (timestamp).</p>
                     
                     <div class="grid grid-cols-3 gap-2" id="photo-slots-container"></div>
                 </div>
@@ -310,11 +305,11 @@
                     
                     <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-xs text-emerald-900 space-y-1">
                         <p class="font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-4 h-4"></i> Pengiriman Langsung Tanpa Download:</p>
-                        <p class="text-[11px] text-slate-700">Tombol di bawah akan mengirimkan **teks laporan ringkas & informatif** beserta **seluruh foto satuan ber-timestamp** ke WhatsApp sekaligus merekam data ke Rekapan Laporan.</p>
+                        <p class="text-[11px] text-slate-700">Tombol di bawah akan mengirimkan teks laporan ringkas &amp; informatif beserta seluruh foto satuan ber-timestamp ke WhatsApp sekaligus merekam data ke Rekapan Laporan.</p>
                     </div>
 
-                    <button onclick="sendWA()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl flex justify-center items-center gap-2 shadow text-xs">
-                        <i data-lucide="send" class="w-4 h-4"></i> Kirim Laporan & Rekam ke Sistem
+                    <button id="btn-send-wa" onclick="sendWA()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl flex justify-center items-center gap-2 shadow text-xs">
+                        <i data-lucide="send" class="w-4 h-4"></i> Kirim Laporan &amp; Rekam ke Sistem
                     </button>
                 </div>
             </section>
@@ -331,7 +326,7 @@
                     </button>
                     <div>
                         <h1 class="font-bold text-base leading-tight">Menu Laporan Rekapan</h1>
-                        <p class="text-[10px] text-blue-100">Rekap Toko, Bulanan, Tahunan & Setoran Admin</p>
+                        <p class="text-[10px] text-blue-100">Rekap Toko, Bulanan, Tahunan &amp; Setoran Admin</p>
                     </div>
                 </div>
                 <div class="flex gap-1">
@@ -346,21 +341,19 @@
         </header>
 
         <main class="max-w-3xl mx-auto p-4 space-y-4">
-            <!-- Navigasi Sub-Menu Laporan -->
             <div class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-xs font-semibold gap-1">
                 <button onclick="switchReportSubMenu('toko')" id="btn-sub-toko" class="flex-1 py-2.5 px-3 rounded-lg transition bg-blue-600 text-white flex items-center justify-center gap-1 shadow">
                     <i data-lucide="store" class="w-4 h-4"></i> Rekap Toko
                 </button>
                 <button onclick="switchReportSubMenu('omzet')" id="btn-sub-omzet" class="flex-1 py-2.5 px-3 rounded-lg transition text-slate-600 flex items-center justify-center gap-1">
-                    <i data-lucide="trending-up" class="w-4 h-4"></i> Bulanan, Tahunan & Admin
+                    <i data-lucide="trending-up" class="w-4 h-4"></i> Bulanan, Tahunan &amp; Admin
                 </button>
             </div>
 
-            <!-- SUB-MENU 1: REKAP TOKO (BOX ONLY + AUTOMATIC RUPIAH + DRILL-DOWN TABS) -->
             <div id="sub-menu-toko" class="space-y-4">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
                     <div class="flex flex-col sm:flex-row justify-between gap-2 items-center border-b pb-2">
-                        <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="filter" class="w-4 h-4 text-blue-600"></i> Pilih Hari & Periode Laporan Toko</h3>
+                        <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="filter" class="w-4 h-4 text-blue-600"></i> Pilih Hari &amp; Periode Laporan Toko</h3>
                         <div class="flex gap-2 w-full sm:w-auto">
                             <select id="report-month" onchange="renderReportStoreData()" class="text-xs border rounded-lg p-1.5 bg-slate-50 font-medium outline-none">
                                 <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
@@ -380,15 +373,12 @@
                 <div id="report-store-container" class="space-y-3"></div>
             </div>
 
-            <!-- SUB-MENU 2: BULANAN, TAHUNAN & ADMIN (HIERARCHICAL) -->
             <div id="sub-menu-omzet" class="space-y-4 hidden">
-                
-                <!-- 1. KARTU LAPORAN BULANAN (TERDIRI DARI HARIAN & MINGGUAN + TOP SKU) -->
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2">
                         <div>
-                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i> Rekapitulasi Bulanan (Harian, Mingguan & Top SKU)</h3>
-                            <p class="text-[10px] text-slate-500">Akumulasi transaksi dari harian ➔ mingguan dalam 1 bulan penuh</p>
+                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i> Rekapitulasi Bulanan (Harian, Mingguan &amp; Top SKU)</h3>
+                            <p class="text-[10px] text-slate-500">Akumulasi transaksi dari harian ke mingguan dalam 1 bulan penuh</p>
                         </div>
                         <div class="flex items-center gap-2 w-full sm:w-auto">
                             <select id="monthly-summary-month" onchange="renderOmzetSalesData()" class="text-xs border rounded-lg p-1.5 bg-slate-50 font-medium outline-none">
@@ -403,7 +393,6 @@
                         </div>
                     </div>
 
-                    <!-- Total Ringkasan Bulan Ini -->
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         <div class="bg-slate-50 p-2.5 rounded border">
                             <span class="text-[10px] text-slate-500 block">Total Toko Order</span>
@@ -419,33 +408,29 @@
                         </div>
                     </div>
 
-                    <!-- Breakdown Mingguan (W1 - W5) -->
                     <div>
                         <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Rincian Mingguan (Minggu 1 s.d. 5):</span>
                         <div class="grid grid-cols-5 gap-1.5 text-center text-[10px]" id="monthly-weekly-grid"></div>
                     </div>
 
-                    <!-- Breakdown Harian (Senin - Sabtu) -->
                     <div class="border-t pt-3">
                         <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Akumulasi Harian (Senin - Sabtu):</span>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="monthly-daily-grid"></div>
                     </div>
 
-                    <!-- Top SKU Varian Terlaris 1 Bulan -->
                     <div class="border-t pt-3 space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-700 block">🏆 Varian Terlaris (Top SKU Bulan Ini):</span>
+                        <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU Bulan Ini):</span>
                         <div id="monthly-sku-summary" class="space-y-1 max-h-48 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 2. KARTU LAPORAN TAHUNAN & OMZET SALES (TERDIRI DARI BULANAN + TOP SKU TAHUNAN) -->
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex justify-between items-center border-b pb-2">
                         <div>
-                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-600"></i> Rekapitulasi Tahunan (Bulanan Jan-Des & Top SKU)</h3>
-                            <p class="text-[10px] text-slate-500">Akumulasi dari rekap bulanan ➔ tahunan penuh</p>
+                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-600"></i> Rekapitulasi Tahunan (Bulanan Jan-Des &amp; Top SKU)</h3>
+                            <p class="text-[10px] text-slate-500">Akumulasi dari rekap bulanan ke tahunan penuh</p>
                         </div>
                         <div class="flex items-center gap-2">
                             <select id="omzet-year" onchange="renderOmzetSalesData()" class="text-xs border rounded-lg px-2 py-1 bg-slate-50 font-bold outline-none">
@@ -457,13 +442,11 @@
                         </div>
                     </div>
 
-                    <!-- Breakdown Bulanan (Januari - Desember) -->
                     <div>
                         <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Rincian Per Bulan (Januari - Desember):</span>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="annual-monthly-grid"></div>
                     </div>
 
-                    <!-- Quarter & Annual Total -->
                     <div class="border-t pt-3 space-y-2 text-xs">
                         <span class="text-[11px] font-bold text-slate-600 block">Rekap Omzet Quarter:</span>
                         <div class="grid grid-cols-2 gap-2" id="sales-quarter-grid"></div>
@@ -474,21 +457,19 @@
                         </div>
                     </div>
 
-                    <!-- Top SKU 1 Tahun -->
                     <div class="border-t pt-3 space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-700 block">⭐ Varian Terlaris (Top SKU 1 Tahun):</span>
+                        <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU 1 Tahun):</span>
                         <div id="annual-sku-summary" class="space-y-1 max-h-48 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 3. LAPORAN SETORAN HARIAN ADMIN -->
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex justify-between items-center border-b pb-2">
                         <div>
                             <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600"></i> Laporan Setoran Harian Admin</h3>
-                            <p class="text-[10px] text-slate-500">Berdasarkan kunjungan & transaksi aktual pada hari tersebut</p>
+                            <p class="text-[10px] text-slate-500">Berdasarkan kunjungan &amp; transaksi aktual pada hari tersebut</p>
                         </div>
                         <button onclick="sendAdminDailyReportWA()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow">
                             <i data-lucide="send" class="w-3 h-3"></i> Kirim Setoran Admin
@@ -508,7 +489,7 @@
         </main>
     </div>
 
-    <!-- MODAL: Tambah Hari Baru -->
+    <!-- MODALS -->
     <div id="modal-add-day" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-xl">
             <h3 class="font-bold text-sm text-slate-800">Tambah Hari / Rute Baru</h3>
@@ -520,7 +501,6 @@
         </div>
     </div>
 
-    <!-- MODAL: Tambah Toko Baru -->
     <div id="modal-add-customer" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 max-w-md w-full space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-sm text-slate-800">Tambah Toko / Pelanggan Baru</h3>
@@ -557,7 +537,6 @@
         </div>
     </div>
 
-    <!-- MODAL: Hapus Data Pelanggan / Toko -->
     <div id="modal-delete-customer" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 max-w-md w-full space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b pb-2">
@@ -569,7 +548,6 @@
         </div>
     </div>
 
-    <!-- MODAL: Tambah Varian Baru -->
     <div id="modal-add-variant" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-xl">
             <h3 class="font-bold text-sm text-slate-800">Tambah Varian Es Krim Baru</h3>
@@ -598,7 +576,6 @@
         </div>
     </div>
 
-    <!-- MODAL: Konfirmasi Aksi (Ya/Tidak) -->
     <div id="modal-confirm" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-2xl text-center">
             <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-1">
@@ -617,16 +594,45 @@
 
     <script>
         const PASSWORD_RAHASIA = "@Aice2026";
+        let memoryAuth = false;
+        let isSendingWA = false;
+
+        /**
+         * Stores authentication state in memory and sessionStorage so opening a new tab/session
+         * or logging out prompts for the password reliably across mobile browsers.
+         */
+        function setAuthSession(status) {
+            memoryAuth = status;
+            try {
+                if (status) {
+                    sessionStorage.setItem('aice_auth_session', 'authenticated');
+                } else {
+                    sessionStorage.removeItem('aice_auth_session');
+                    localStorage.removeItem('aice_auth');
+                }
+            } catch (e) {
+                console.warn('Session storage unavailable:', e);
+            }
+        }
+
+        function getAuthSession() {
+            if (memoryAuth) return true;
+            try {
+                if (sessionStorage.getItem('aice_auth_session') === 'authenticated') {
+                    memoryAuth = true;
+                    return true;
+                }
+            } catch (e) {
+                console.warn('Session storage read error:', e);
+            }
+            return false;
+        }
 
         function handleLogin(e) {
             e.preventDefault();
             const val = document.getElementById('passwordInput').value;
-            if(val === PASSWORD_RAHASIA) {
-                try {
-                    localStorage.setItem('aice_auth', 'authenticated');
-                } catch(err) {
-                    sessionStorage.setItem('aice_auth', 'authenticated');
-                }
+            if (val === PASSWORD_RAHASIA) {
+                setAuthSession(true);
                 checkAuth();
             } else {
                 showToast('Password salah!', 'error');
@@ -636,54 +642,54 @@
         }
 
         function logoutApp() {
-            try {
-                localStorage.removeItem('aice_auth');
-                sessionStorage.removeItem('aice_auth');
-            } catch(e) {}
+            setAuthSession(false);
+            const passInput = document.getElementById('passwordInput');
+            if (passInput) passInput.value = '';
             checkAuth();
         }
 
         function checkAuth() {
-            let isAuth = false;
-            try {
-                isAuth = (localStorage.getItem('aice_auth') === 'authenticated' || sessionStorage.getItem('aice_auth') === 'authenticated');
-            } catch(e) {
-                isAuth = false;
-            }
+            const isAuth = getAuthSession();
 
             const loginScreen = document.getElementById('login-screen');
             const mainMenu = document.getElementById('main-menu-screen');
             const opScreen = document.getElementById('screen-operasional');
             const repScreen = document.getElementById('screen-laporan');
 
-            if(isAuth) {
-                if(loginScreen) loginScreen.classList.add('hidden');
-                if(mainMenu) mainMenu.classList.remove('hidden');
+            if (isAuth) {
+                if (loginScreen) loginScreen.classList.add('hidden');
+                if (mainMenu) mainMenu.classList.remove('hidden');
             } else {
-                if(loginScreen) loginScreen.classList.remove('hidden');
-                if(mainMenu) mainMenu.classList.add('hidden');
-                if(opScreen) opScreen.classList.add('hidden');
-                if(repScreen) repScreen.classList.add('hidden');
+                if (loginScreen) loginScreen.classList.remove('hidden');
+                if (mainMenu) mainMenu.classList.add('hidden');
+                if (opScreen) opScreen.classList.add('hidden');
+                if (repScreen) repScreen.classList.add('hidden');
+                const passInput = document.getElementById('passwordInput');
+                if (passInput) passInput.value = '';
             }
         }
 
         function goToScreen(screenName) {
+            if (!getAuthSession()) {
+                checkAuth();
+                return;
+            }
             document.getElementById('main-menu-screen').classList.add('hidden');
             document.getElementById('screen-operasional').classList.add('hidden');
             document.getElementById('screen-laporan').classList.add('hidden');
 
-            if(screenName === 'menu') {
+            if (screenName === 'menu') {
                 document.getElementById('main-menu-screen').classList.remove('hidden');
-            } else if(screenName === 'operasional') {
+            } else if (screenName === 'operasional') {
                 document.getElementById('screen-operasional').classList.remove('hidden');
-            } else if(screenName === 'laporan') {
+            } else if (screenName === 'laporan') {
                 document.getElementById('screen-laporan').classList.remove('hidden');
                 initReportScreen();
             }
             lucide.createIcons();
         }
 
-        // OFFICIAL AICE PRODUCTS & PRICES (1 Code, 1 Variant Name)
+        // OFFICIAL AICE PRODUCTS & PRICES
         let products = [
             {sku: '116', name: 'Milk Melon', price: 95000},
             {sku: '453', name: 'Nanas', price: 77500},
@@ -722,7 +728,7 @@
             {sku: '556', name: 'Ria-Ria Bingo', price: 115400}
         ];
 
-        // 130+ MASTER CUSTOMERS DATA
+        // MASTER CUSTOMERS DATA
         let customers = [
             { area: 'SENIN', code: 'D0712', freezer: 'IDNR2020407811', name: 'HALIMAH', village: 'BANYUMENENG', phone: '085100089837' },
             { area: 'SENIN', code: 'D0755', freezer: 'IDNR2022402163', name: 'MAHARANI 7', village: 'BANYUMENENG', phone: '082137914828' },
@@ -875,7 +881,7 @@
             checkAuth();
             lucide.createIcons();
             loadFromLocalStorage();
-            if(Object.keys(masterStock).length === 0) {
+            if (Object.keys(masterStock).length === 0) {
                 products.forEach(p => masterStock[p.sku] = 0);
             }
             updateDate();
@@ -888,7 +894,7 @@
             
             document.addEventListener('click', (e) => {
                 const menu = document.getElementById('data-dropdown');
-                if(menu && !e.target.closest('button[onclick="toggleDataMenu()"]') && !menu.contains(e.target)) {
+                if (menu && !e.target.closest('button[onclick="toggleDataMenu()"]') && !menu.contains(e.target)) {
                     menu.classList.add('hidden');
                 }
             });
@@ -898,7 +904,7 @@
             const now = new Date();
             const opts = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
             const el = document.getElementById('audit-date');
-            if(el) el.innerText = now.toLocaleDateString('id-ID', opts) + ' WIB';
+            if (el) el.innerText = now.toLocaleDateString('id-ID', opts) + ' WIB';
             updateReportText();
         }
 
@@ -944,23 +950,32 @@
                     weekNumber: document.getElementById('week-number').value
                 }
             };
-            localStorage.setItem('aice_app_state_v9', JSON.stringify(state));
+            try {
+                localStorage.setItem('aice_app_state_v9', JSON.stringify(state));
+            } catch (e) {
+                console.warn('LocalStorage save failed:', e);
+            }
         }
 
         function loadFromLocalStorage() {
-            const saved = localStorage.getItem('aice_app_state_v9') || localStorage.getItem('aice_app_state_v8');
-            if(saved) {
+            let saved = null;
+            try {
+                saved = localStorage.getItem('aice_app_state_v9') || localStorage.getItem('aice_app_state_v8');
+            } catch (e) {
+                console.warn('LocalStorage read failed:', e);
+            }
+            if (saved) {
                 try {
                     const data = JSON.parse(saved);
-                    if(data.products) products = data.products;
-                    if(data.masterStock) masterStock = data.masterStock;
-                    if(data.orderQty) orderQty = data.orderQty;
-                    if(data.photos) photos = data.photos;
-                    if(data.customers) customers = data.customers;
-                    if(data.availableDays) availableDays = data.availableDays;
-                    if(data.currentDayFilter) currentDayFilter = data.currentDayFilter;
-                    if(data.manualStoreWeeks) manualStoreWeeks = data.manualStoreWeeks;
-                    if(data.form) {
+                    if (data.products) products = data.products;
+                    if (data.masterStock) masterStock = data.masterStock;
+                    if (data.orderQty) orderQty = data.orderQty;
+                    if (data.photos) photos = data.photos;
+                    if (data.customers) customers = data.customers;
+                    if (data.availableDays) availableDays = data.availableDays;
+                    if (data.currentDayFilter) currentDayFilter = data.currentDayFilter;
+                    if (data.manualStoreWeeks) manualStoreWeeks = data.manualStoreWeeks;
+                    if (data.form) {
                         document.getElementById('audit-day').value = data.form.auditDay || '';
                         document.getElementById('area-code').value = data.form.areaCode || '';
                         document.getElementById('staff-name').value = data.form.staffName || '';
@@ -971,14 +986,14 @@
                         document.getElementById('daily-visit').value = data.form.dailyVisit || '1';
                         document.getElementById('week-number').value = data.form.weekNumber || '1';
                     }
-                } catch(e) { console.error(e); }
+                } catch (e) { console.error(e); }
             }
         }
 
         function updateUndoButton() {
             const btn = document.getElementById('btn-undo');
-            if(!btn) return;
-            if(stateHistory.length > 0) {
+            if (!btn) return;
+            if (stateHistory.length > 0) {
                 btn.disabled = false;
                 btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-rose-800/40', 'text-rose-300');
                 btn.classList.add('bg-rose-800', 'text-rose-100');
@@ -990,7 +1005,7 @@
         }
 
         function undoAction() {
-            if(stateHistory.length === 0) return;
+            if (stateHistory.length === 0) return;
             const prev = stateHistory.pop();
             products = prev.products;
             masterStock = prev.masterStock;
@@ -1030,7 +1045,7 @@
         }
         function closeConfirmModal(res) {
             document.getElementById('modal-confirm').classList.add('hidden');
-            if(res && confirmCallback) confirmCallback();
+            if (res && confirmCallback) confirmCallback();
             confirmCallback = null;
         }
         document.getElementById('confirm-yes-btn').onclick = () => closeConfirmModal(true);
@@ -1041,7 +1056,10 @@
         }
 
         function backupData() {
-            const data = localStorage.getItem('aice_app_state_v9') || '{}';
+            let data = '{}';
+            try {
+                data = localStorage.getItem('aice_app_state_v9') || '{}';
+            } catch (e) {}
             const blob = new Blob([data], {type: 'application/json'});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1055,7 +1073,7 @@
 
         function restoreData(e) {
             const file = e.target.files[0];
-            if(!file) return;
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = (evt) => {
                 try {
@@ -1069,7 +1087,7 @@
                     renderOrderList();
                     updateReportText();
                     showToast('Data berhasil dipulihkan!');
-                } catch(err) {
+                } catch (err) {
                     showToast('File backup tidak valid!', 'error');
                 }
             };
@@ -1080,8 +1098,12 @@
         function clearAppCache() {
             document.getElementById('data-dropdown').classList.add('hidden');
             openConfirmModal('Hapus Cache Aplikasi', 'Apakah Anda yakin ingin menghapus seluruh cache dan data tersimpan di perangkat ini?', () => {
-                localStorage.removeItem('aice_app_state_v9');
-                localStorage.removeItem('aice_transaction_logs_v1');
+                try {
+                    localStorage.removeItem('aice_app_state_v9');
+                    localStorage.removeItem('aice_transaction_logs_v1');
+                    localStorage.removeItem('aice_auth');
+                    sessionStorage.removeItem('aice_auth_session');
+                } catch (e) {}
                 stateHistory = [];
                 location.reload();
             });
@@ -1091,19 +1113,19 @@
             ['pelanggan', 'stock', 'audit', 'order', 'wa'].forEach(t => {
                 const elTab = document.getElementById('tab-' + t);
                 const elBtn = document.getElementById('btn-tab-' + t);
-                if(elTab) elTab.classList.add('hidden');
-                if(elBtn) elBtn.className = 'flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap bg-transparent';
+                if (elTab) elTab.classList.add('hidden');
+                if (elBtn) elBtn.className = 'flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap bg-transparent';
             });
             
             const activeTab = document.getElementById('tab-' + tab);
             const activeBtn = document.getElementById('btn-tab-' + tab);
-            if(activeTab) activeTab.classList.remove('hidden');
+            if (activeTab) activeTab.classList.remove('hidden');
             
             let bg = tab === 'wa' ? 'bg-emerald-600' : (tab === 'order' || tab === 'audit' ? 'bg-rose-600' : 'bg-blue-600');
-            if(activeBtn) activeBtn.className = `flex-1 py-2.5 px-2 rounded-lg transition text-white flex items-center justify-center gap-1 whitespace-nowrap shadow ${bg}`;
+            if (activeBtn) activeBtn.className = `flex-1 py-2.5 px-2 rounded-lg transition text-white flex items-center justify-center gap-1 whitespace-nowrap shadow ${bg}`;
             
-            if(tab === 'order') renderOrderList();
-            if(tab === 'wa') updateReportText();
+            if (tab === 'order') renderOrderList();
+            if (tab === 'wa') updateReportText();
         }
 
         function renderDayButtons() {
@@ -1131,8 +1153,8 @@
         }
         function saveNewDay() {
             const dayInput = document.getElementById('new-day-name').value.trim().toUpperCase();
-            if(!dayInput) return showToast('Nama hari tidak boleh kosong!', 'error');
-            if(availableDays.includes(dayInput)) return showToast('Hari sudah ada!', 'error');
+            if (!dayInput) return showToast('Nama hari tidak boleh kosong!', 'error');
+            if (availableDays.includes(dayInput)) return showToast('Hari sudah ada!', 'error');
 
             saveState();
             availableDays.push(dayInput);
@@ -1166,7 +1188,7 @@
             const village = document.getElementById('new-cust-village').value.trim().toUpperCase();
             const phone = document.getElementById('new-cust-phone').value.trim();
 
-            if(!code || !name) return showToast('Kode Toko dan Nama Toko wajib diisi!', 'error');
+            if (!code || !name) return showToast('Kode Toko dan Nama Toko wajib diisi!', 'error');
 
             saveState();
             customers.push({ area, code, freezer: freezer || '-', name, village: village || '-', phone: phone || '-' });
@@ -1191,7 +1213,7 @@
             const q = document.getElementById('search-delete-customer').value.toLowerCase();
             let html = '';
             customers.forEach(c => {
-                if(c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.village.toLowerCase().includes(q)) {
+                if (c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.village.toLowerCase().includes(q)) {
                     html += `
                     <div class="flex justify-between items-center p-2.5 border rounded-lg bg-slate-50 text-xs">
                         <div>
@@ -1207,7 +1229,7 @@
                     </div>`;
                 }
             });
-            if(html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Toko tidak ditemukan.</div>';
+            if (html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Toko tidak ditemukan.</div>';
             document.getElementById('delete-customer-list').innerHTML = html;
             lucide.createIcons();
         }
@@ -1245,7 +1267,7 @@
                     </div>`;
                 }
             });
-            if(html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Data pelanggan tidak ditemukan untuk hari ini.</div>';
+            if (html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Data pelanggan tidak ditemukan untuk hari ini.</div>';
             document.getElementById('customer-list').innerHTML = html;
         }
 
@@ -1303,8 +1325,8 @@
             const price = parseInt(document.getElementById('new-var-price').value);
             const stock = parseInt(document.getElementById('new-var-stock').value) || 0;
 
-            if(!sku || !name || isNaN(price)) return showToast('SKU, Nama Varian, dan Harga wajib diisi!', 'error');
-            if(products.some(p => p.sku === sku)) return showToast('Kode SKU sudah ada!', 'error');
+            if (!sku || !name || isNaN(price)) return showToast('SKU, Nama Varian, dan Harga wajib diisi!', 'error');
+            if (products.some(p => p.sku === sku)) return showToast('Kode SKU sudah ada!', 'error');
 
             closeAddVariantModal();
             openConfirmModal('Konfirmasi Varian Baru', `Tambahkan varian "${name}" (SKU: ${sku}) dengan harga Rp ${price.toLocaleString('id-ID')} dan stok ${stock} karton?`, () => {
@@ -1319,9 +1341,9 @@
 
         function updatePrice(sku, val) {
             const newPrice = parseInt(val);
-            if(isNaN(newPrice) || newPrice < 0) return;
+            if (isNaN(newPrice) || newPrice < 0) return;
             const p = products.find(x => x.sku === sku);
-            if(!p) return;
+            if (!p) return;
 
             openConfirmModal('Konfirmasi Ubah Harga', `Ubah harga varian ${p.name} (SKU: ${sku}) menjadi Rp ${newPrice.toLocaleString('id-ID')}?`, () => {
                 saveState();
@@ -1335,7 +1357,7 @@
 
         function deleteVariant(sku) {
             const p = products.find(x => x.sku === sku);
-            if(!p) return;
+            if (!p) return;
 
             openConfirmModal('Konfirmasi Hapus Varian', `Apakah Anda yakin ingin menghapus varian ${p.name} (SKU: ${sku}) dari daftar produk?`, () => {
                 saveState();
@@ -1403,7 +1425,7 @@
 
         function renderPhotoSlots() {
             let html = '';
-            for(let i=1; i<=6; i++) {
+            for (let i = 1; i <= 6; i++) {
                 let imgHtml = photos[i] ? `<img src="${photos[i]}" class="w-full h-full object-cover rounded-md">` : `<div class="text-[9px] text-slate-400 text-center px-1">Belum ada foto</div>`;
                 let btnSimpan = photos[i] ? `<a href="${photos[i]}" download="Aice_Audit_${i}_${Date.now()}.jpg" class="bg-blue-600 hover:bg-blue-700 text-white text-[8px] py-1 px-1.5 rounded font-bold flex items-center justify-center gap-0.5"><i data-lucide="download" class="w-2.5 h-2.5"></i> Simpan</a>` : '';
                 
@@ -1429,7 +1451,7 @@
 
         function loadPhoto(idx, ev) {
             const file = ev.target.files[0];
-            if(!file) return;
+            if (!file) return;
             const reader = new FileReader();
             reader.onload = e => {
                 const img = new Image();
@@ -1439,7 +1461,7 @@
                     
                     const maxWidth = 1080;
                     let scale = maxWidth / img.width;
-                    if(scale > 1) scale = 1;
+                    if (scale > 1) scale = 1;
                     
                     canvas.width = img.width * scale;
                     canvas.height = img.height * scale;
@@ -1458,7 +1480,7 @@
                     ctx.font = `${Math.round(20 * (canvas.width / 1080))}px Inter, sans-serif`;
                     const storeName = document.getElementById('store-name').value || 'TOKO';
                     const timeStr = document.getElementById('audit-date').innerText || new Date().toLocaleString('id-ID');
-                    ctx.fillText(`🏪 ${storeName} | 🕒 ${timeStr}`, 24, canvas.height - bannerHeight + 72);
+                    ctx.fillText(`${storeName} | ${timeStr}`, 24, canvas.height - bannerHeight + 72);
                     
                     const stampedUrl = canvas.toDataURL('image/jpeg', 0.9);
                     
@@ -1478,10 +1500,10 @@
             const max = masterStock[sku] || 0;
             const next = current + delta;
             
-            if(next > max) return showToast('Melebihi stok master!', 'error');
+            if (next > max) return showToast('Melebihi stok master!', 'error');
             
             saveState();
-            if(next <= 0) delete orderQty[sku];
+            if (next <= 0) delete orderQty[sku];
             else orderQty[sku] = next;
             
             renderOrderList(); renderMasterStock(); updateReportText();
@@ -1490,12 +1512,12 @@
 
         function renderOrderList() {
             const q = document.getElementById('search-order').value.toLowerCase();
-            let html = ''; let summaryHtml = ''; let tDus=0; let tHarga=0; let no=1;
+            let html = ''; let summaryHtml = ''; let tDus = 0; let tHarga = 0; let no = 1;
             products.forEach(p => {
                 const max = masterStock[p.sku] || 0;
                 if (max > 0 && (p.name.toLowerCase().includes(q) || p.sku.includes(q))) {
                     const qty = orderQty[p.sku] || 0;
-                    if(qty > 0) {
+                    if (qty > 0) {
                         summaryHtml += `<div class="flex justify-between"><span>${no++}. [${p.sku}] ${p.name}</span> <span class="font-bold">${qty} Dus (Rp ${(qty*p.price).toLocaleString('id-ID')})</span></div>`;
                     }
                     tDus += qty; tHarga += qty * p.price;
@@ -1514,8 +1536,8 @@
                     </div>`;
                 }
             });
-            if(html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Tidak ada produk tersedia. Isi Master Stok dulu.</div>';
-            if(summaryHtml === '') summaryHtml = '<span class="text-slate-400 italic">Belum ada item dipilih</span>';
+            if (html === '') html = '<div class="text-center text-xs p-4 text-slate-400">Tidak ada produk tersedia. Isi Master Stok dulu.</div>';
+            if (summaryHtml === '') summaryHtml = '<span class="text-slate-400 italic">Belum ada item dipilih</span>';
 
             document.getElementById('order-list').innerHTML = html;
             document.getElementById('order-summary-items').innerHTML = summaryHtml;
@@ -1526,14 +1548,14 @@
         function updateReportText() {
             let orderText = ''; let tDus = 0; let tHarga = 0;
             products.forEach(p => {
-                if(orderQty[p.sku]) {
+                if (orderQty[p.sku]) {
                     const q = orderQty[p.sku];
                     const sub = q * p.price;
                     tDus += q; tHarga += sub;
                     orderText += `- [${p.sku}] ${p.name}: *${q} Dus* (Rp ${sub.toLocaleString('id-ID')})\n`;
                 }
             });
-            if(tDus===0) orderText = '- (Tidak ada order es krim)\n';
+            if (tDus === 0) orderText = '- (Tidak ada order es krim)\n';
 
             const storeCode = document.getElementById('store-code')?.value.toUpperCase();
             const weekNum = parseInt(document.getElementById('week-number')?.value) || 1;
@@ -1573,70 +1595,98 @@ ${orderText}
 Total Order Bulan Ini : *${cumulativeDus} Dus (Rp ${cumulativeRp.toLocaleString('id-ID')})*
 _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             const el = document.getElementById('wa-text');
-            if(el) el.value = txt;
+            if (el) el.value = txt;
         }
 
+        function dataUrlToFile(dataUrl, fileName) {
+            const arr = dataUrl.split(',');
+            const mimeMatch = arr[0].match(/:(.*?);/);
+            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new File([u8arr], fileName, { type: mime });
+        }
+
+        /**
+         * Commits order records and resets orderQty + increments daily-visit reliably
+         * across devices before invoking Web Share or wa.me fallback.
+         */
         async function sendWA() {
-            showToast('Menyiapkan laporan & foto tanpa grid...', 'info');
+            if (isSendingWA) return;
+            isSendingWA = true;
+            const btn = document.getElementById('btn-send-wa');
+            if (btn) btn.disabled = true;
+
+            updateReportText();
             const textWa = document.getElementById('wa-text').value;
-            
+
+            saveState();
             recordCurrentOrderToManualWeeks();
+            commitPostSendState();
 
             let filesArray = [];
-            for(let i=1; i<=6; i++) {
-                if(photos[i]) {
+            for (let i = 1; i <= 6; i++) {
+                if (photos[i]) {
                     try {
-                        const res = await fetch(photos[i]);
-                        const blob = await res.blob();
-                        const fileName = `Aice_Audit_${i}_${Date.now()}.jpg`;
-                        filesArray.push(new File([blob], fileName, {type: 'image/jpeg'}));
-                    } catch(err) {
-                        console.error(err);
+                        filesArray.push(dataUrlToFile(photos[i], `Aice_Audit_${i}_${Date.now()}.jpg`));
+                    } catch (err) {
+                        console.error('Gagal konversi foto ' + i, err);
                     }
                 }
             }
 
+            photos = {1:null, 2:null, 3:null, 4:null, 5:null, 6:null};
+            renderPhotoSlots();
+            saveToLocalStorage();
+
             try {
-                if (navigator.canShare && navigator.canShare({ files: filesArray })) {
+                if (navigator.share && filesArray.length > 0 && (!navigator.canShare || navigator.canShare({ files: filesArray }))) {
                     await navigator.share({
                         files: filesArray,
                         title: 'Laporan Audit Aice',
                         text: textWa
                     });
-                    processPostSend();
+                    showToast('Laporan & foto terkirim, kunjungan lanjut!');
                 } else if (navigator.share) {
                     await navigator.share({
-                        files: filesArray.length > 0 ? filesArray : undefined,
                         title: 'Laporan Audit Aice',
                         text: textWa
                     });
-                    processPostSend();
+                    showToast('Laporan terkirim, kunjungan lanjut!');
                 } else {
-                    throw new Error('Share not supported');
-                }
-            } catch(e) {
-                if (e.name !== 'AbortError') {
                     const txtEnc = encodeURIComponent(textWa);
                     window.open(`https://wa.me/?text=${txtEnc}`, '_blank');
-                    showToast('Teks terkirim via WA. Silakan lampirkan foto satuan dari galeri.', 'error');
-                    processPostSend();
-                } else {
-                    showToast('Pengiriman dibatalkan');
+                    showToast('Dibuka di WhatsApp, kunjungan lanjut!');
                 }
+            } catch (e) {
+                if (e && e.name === 'AbortError') {
+                    showToast('Berbagi dibatalkan; data sudah terekam & kunjungan lanjut.');
+                } else {
+                    const txtEnc = encodeURIComponent(textWa);
+                    window.open(`https://wa.me/?text=${txtEnc}`, '_blank');
+                    showToast('Dialihkan ke WhatsApp, kunjungan lanjut!');
+                }
+            } finally {
+                isSendingWA = false;
+                if (btn) btn.disabled = false;
             }
         }
 
         function recordCurrentOrderToManualWeeks() {
-            const storeCode = document.getElementById('store-code').value.toUpperCase();
-            const storeName = document.getElementById('store-name').value.toUpperCase() || 'TOKO';
-            const auditDay = (document.getElementById('audit-day').value || 'SENIN').toUpperCase();
-            const weekNum = parseInt(document.getElementById('week-number').value) || 1;
-            if(!storeCode) return;
+            const storeCode = (document.getElementById('store-code')?.value || '').trim().toUpperCase();
+            const storeName = (document.getElementById('store-name')?.value || 'TOKO').trim().toUpperCase();
+            const auditDay = (document.getElementById('audit-day')?.value || 'SENIN').trim().toUpperCase();
+            const weekNum = parseInt(document.getElementById('week-number')?.value) || 1;
+            if (!storeCode) return;
 
             let tDus = 0; let tHarga = 0;
             let currentItems = {};
             products.forEach(p => { 
-                if(orderQty[p.sku]) {
+                if (orderQty[p.sku]) {
                     let q = orderQty[p.sku];
                     let sub = q * p.price;
                     tDus += q;
@@ -1644,15 +1694,15 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
                     currentItems[p.sku] = { name: p.name, qty: q, subtotal: sub };
                 }
             });
-            if(tDus === 0) return;
+            if (tDus === 0) return;
 
             normalizeStoreWeekData(storeCode);
             manualStoreWeeks[storeCode][weekNum].dus = (manualStoreWeeks[storeCode][weekNum].dus || 0) + tDus;
             manualStoreWeeks[storeCode][weekNum].rp = (manualStoreWeeks[storeCode][weekNum].rp || 0) + tHarga;
             
-            if(!manualStoreWeeks[storeCode][weekNum].items) manualStoreWeeks[storeCode][weekNum].items = {};
-            for(let sku in currentItems) {
-                if(!manualStoreWeeks[storeCode][weekNum].items[sku]) {
+            if (!manualStoreWeeks[storeCode][weekNum].items) manualStoreWeeks[storeCode][weekNum].items = {};
+            for (let sku in currentItems) {
+                if (!manualStoreWeeks[storeCode][weekNum].items[sku]) {
                     manualStoreWeeks[storeCode][weekNum].items[sku] = { name: currentItems[sku].name, qty: 0, subtotal: 0 };
                 }
                 manualStoreWeeks[storeCode][weekNum].items[sku].qty += currentItems[sku].qty;
@@ -1662,40 +1712,41 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             let cust = customers.find(c => c.code === storeCode);
             let scheduledArea = cust ? cust.area : '-';
 
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
-            logs.push({
-                id: Date.now(),
-                auditDay: auditDay,
-                scheduledArea: scheduledArea,
-                storeCode: storeCode,
-                storeName: storeName,
-                totalBox: tDus,
-                totalRp: tHarga,
-                weekNum: weekNum,
-                items: currentItems
-            });
-            localStorage.setItem('aice_transaction_logs_v1', JSON.stringify(logs));
+            try {
+                let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+                logs.push({
+                    id: Date.now(),
+                    auditDay: auditDay,
+                    scheduledArea: scheduledArea,
+                    storeCode: storeCode,
+                    storeName: storeName,
+                    totalBox: tDus,
+                    totalRp: tHarga,
+                    weekNum: weekNum,
+                    items: currentItems
+                });
+                localStorage.setItem('aice_transaction_logs_v1', JSON.stringify(logs));
+            } catch (e) {}
 
             saveToLocalStorage();
         }
 
-        function processPostSend() {
-            saveState();
+        function commitPostSendState() {
             Object.keys(orderQty).forEach(sku => {
                 masterStock[sku] = Math.max(0, (masterStock[sku] || 0) - orderQty[sku]);
             });
             orderQty = {};
-            photos = {1:null, 2:null, 3:null, 4:null, 5:null, 6:null};
-            
+
             const dv = document.getElementById('daily-visit');
-            if(dv) dv.value = parseInt(dv.value || 1) + 1;
-            
-            renderPhotoSlots();
+            if (dv) {
+                const currentVisit = parseInt(dv.value, 10);
+                dv.value = (isNaN(currentVisit) ? 1 : currentVisit) + 1;
+            }
+
             renderMasterStock();
             renderOrderList();
             updateReportText();
             saveToLocalStorage();
-            showToast('Laporan terkirim & terekam ke menu laporan!');
         }
 
         function initReportScreen() {
@@ -1711,7 +1762,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             const divToko = document.getElementById('sub-menu-toko');
             const divOmzet = document.getElementById('sub-menu-omzet');
 
-            if(sub === 'toko') {
+            if (sub === 'toko') {
                 btnToko.className = 'flex-1 py-2.5 px-3 rounded-lg transition bg-blue-600 text-white flex items-center justify-center gap-1 shadow';
                 btnOmzet.className = 'flex-1 py-2.5 px-3 rounded-lg transition text-slate-600 flex items-center justify-center gap-1';
                 divToko.classList.remove('hidden');
@@ -1745,13 +1796,13 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
         }
 
         function normalizeStoreWeekData(code) {
-            if(!manualStoreWeeks[code]) {
+            if (!manualStoreWeeks[code]) {
                 manualStoreWeeks[code] = {
                     1: {dus: 0, rp: 0}, 2: {dus: 0, rp: 0}, 3: {dus: 0, rp: 0}, 4: {dus: 0, rp: 0}, 5: {dus: 0, rp: 0},
                     activeWeek: 1
                 };
             }
-            if(!manualStoreWeeks[code].activeWeek) {
+            if (!manualStoreWeeks[code].activeWeek) {
                 manualStoreWeeks[code].activeWeek = 1;
             }
         }
@@ -1759,7 +1810,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
         function updateManualStoreWeek(code, week, val) {
             normalizeStoreWeekData(code);
             const dusNum = parseFloat(val) || 0;
-            const avgPrice = 95000; // Background automatic estimation price per box
+            const avgPrice = 95000;
             const rpNum = dusNum * avgPrice;
             manualStoreWeeks[code][week].dus = dusNum;
             manualStoreWeeks[code][week].rp = rpNum;
@@ -1774,7 +1825,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             renderReportStoreData();
             setTimeout(() => {
                 const el = document.getElementById(`store-detail-${code}`);
-                if(el) el.classList.remove('hidden');
+                if (el) el.classList.remove('hidden');
             }, 10);
         }
 
@@ -1784,12 +1835,12 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             const year = document.getElementById('report-year').value;
             
             let filteredCustomers = customers.filter(c => c.area === reportDayFilter);
-            if(q) {
+            if (q) {
                 filteredCustomers = filteredCustomers.filter(c => c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q));
             }
 
             let html = '';
-            if(filteredCustomers.length === 0) {
+            if (filteredCustomers.length === 0) {
                 html = '<div class="bg-white p-6 rounded-xl text-center text-xs text-slate-400 border">Tidak ada data toko untuk hari ' + reportDayFilter + '</div>';
             }
 
@@ -1799,15 +1850,15 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
                 let monthlyDus = 0;
                 let monthlyRp = 0;
 
-                for(let w=1; w<=5; w++) {
+                for (let w = 1; w <= 5; w++) {
                     monthlyDus += (wData[w]?.dus || 0);
                     monthlyRp += (wData[w]?.rp || 0);
                 }
 
                 let activeWeekTab = wData.activeWeek || 1;
                 let weekItemsHtml = '';
-                if(wData[activeWeekTab]?.items && Object.keys(wData[activeWeekTab].items).length > 0) {
-                    for(let sku in wData[activeWeekTab].items) {
+                if (wData[activeWeekTab]?.items && Object.keys(wData[activeWeekTab].items).length > 0) {
+                    for (let sku in wData[activeWeekTab].items) {
                         let itm = wData[activeWeekTab].items[sku];
                         weekItemsHtml += `<div class="text-[10px] text-slate-700 pl-2 py-1 border-b border-slate-100 flex justify-between"><span>- ${itm.name} (${sku})</span> <span class="font-bold text-slate-900">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
                     }
@@ -1821,7 +1872,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-1.5 py-0.5 rounded">${cust.area}</span>
-                                <span class="font-bold text-slate-800 text-xs cursor-pointer hover:text-blue-600" onclick="toggleStoreDetail('${cust.code}')">${cust.code} - ${cust.name} 🔍 (Klik Detail)</span>
+                                <span class="font-bold text-slate-800 text-xs cursor-pointer hover:text-blue-600" onclick="toggleStoreDetail('${cust.code}')">${cust.code} - ${cust.name} (Klik Detail)</span>
                             </div>
                             <div class="text-[10px] text-slate-500 mt-0.5">Freezer: ${cust.freezer} | Desa: ${cust.village} | Periode: ${month} ${year}</div>
                         </div>
@@ -1850,7 +1901,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
 
                     <div id="store-detail-${cust.code}" class="hidden bg-slate-50 border p-3 rounded-lg space-y-2.5 mt-2">
                         <div class="text-[11px] font-bold text-slate-800 border-b pb-1 flex justify-between items-center">
-                            <span>Rincian Omzet & Varian per Minggu:</span>
+                            <span>Rincian Omzet &amp; Varian per Minggu:</span>
                             <span class="text-[9px] text-rose-600 font-bold">Total: Rp ${Math.round(monthlyRp).toLocaleString('id-ID')}</span>
                         </div>
                         
@@ -1879,7 +1930,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
 
         function toggleStoreDetail(code) {
             const el = document.getElementById(`store-detail-${code}`);
-            if(el) el.classList.toggle('hidden');
+            if (el) el.classList.toggle('hidden');
         }
 
         function sendStoreReportWA(code, name, area, period) {
@@ -1889,7 +1940,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             let monthlyDus = 0;
             let monthlyRp = 0;
 
-            for(let w=1; w<=5; w++) {
+            for (let w = 1; w <= 5; w++) {
                 let d = wData[w].dus || 0;
                 let r = wData[w].rp || 0;
                 monthlyDus += d;
@@ -1916,15 +1967,16 @@ _by Maulani_`;
             showToast('Draf WA Rekap Toko disiapkan!');
         }
 
-        // HIERARCHICAL REPORT RENDERER (Monthly, Weekly, Daily, Annual + Top SKUs)
         function renderOmzetSalesData() {
             const year = document.getElementById('omzet-year').value;
             const selectedMonth = document.getElementById('monthly-summary-month')?.value || 'November';
             document.getElementById('txt-current-year').innerText = year;
 
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            } catch (e) {}
             
-            // 1. MONTHLY CALCULATIONS (Harian ➔ Mingguan ➔ Bulanan + Top SKU)
             let monthlyStoresSet = new Set();
             let monthlyTotalBox = 0;
             let monthlyTotalRp = 0;
@@ -1937,21 +1989,21 @@ _by Maulani_`;
 
             logs.forEach(log => {
                 let d = new Date(log.id);
-                if(d.getFullYear() == parseInt(year) && d.getMonth() === targetMonthIdx) {
+                if (d.getFullYear() == parseInt(year) && d.getMonth() === targetMonthIdx) {
                     monthlyStoresSet.add(log.storeCode);
                     monthlyTotalBox += log.totalBox;
                     monthlyTotalRp += log.totalRp;
                     let w = log.weekNum || 1;
-                    if(monthlyWeekly[w]) {
+                    if (monthlyWeekly[w]) {
                         monthlyWeekly[w].dus += log.totalBox;
                         monthlyWeekly[w].rp += log.totalRp;
                     }
-                    if(monthlyDaily[log.auditDay] !== undefined) {
+                    if (monthlyDaily[log.auditDay] !== undefined) {
                         monthlyDaily[log.auditDay] += log.totalBox;
                     }
-                    if(log.items) {
-                        for(let sku in log.items) {
-                            if(!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
+                    if (log.items) {
+                        for (let sku in log.items) {
+                            if (!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
                             monthlySkuMap[sku].qty += log.items[sku].qty;
                             monthlySkuMap[sku].subtotal += log.items[sku].subtotal;
                         }
@@ -1959,32 +2011,32 @@ _by Maulani_`;
                 }
             });
 
-            if(monthlyTotalBox === 0) {
+            if (monthlyTotalBox === 0) {
                 customers.forEach(c => {
-                    if(manualStoreWeeks[c.code]) {
+                    if (manualStoreWeeks[c.code]) {
                         let hasOrd = false;
-                        for(let w=1; w<=5; w++) {
+                        for (let w = 1; w <= 5; w++) {
                             let d = manualStoreWeeks[c.code][w]?.dus || 0;
                             let r = manualStoreWeeks[c.code][w]?.rp || 0;
-                            if(d > 0) {
+                            if (d > 0) {
                                 hasOrd = true;
                                 monthlyTotalBox += d;
                                 monthlyTotalRp += r;
                                 monthlyWeekly[w].dus += d;
                                 monthlyWeekly[w].rp += r;
-                                if(monthlyDaily[c.area] !== undefined) monthlyDaily[c.area] += d;
+                                if (monthlyDaily[c.area] !== undefined) monthlyDaily[c.area] += d;
 
-                                if(manualStoreWeeks[c.code][w]?.items) {
+                                if (manualStoreWeeks[c.code][w]?.items) {
                                     let items = manualStoreWeeks[c.code][w].items;
-                                    for(let sku in items) {
-                                        if(!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: items[sku].name, qty: 0, subtotal: 0 };
+                                    for (let sku in items) {
+                                        if (!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: items[sku].name, qty: 0, subtotal: 0 };
                                         monthlySkuMap[sku].qty += items[sku].qty;
                                         monthlySkuMap[sku].subtotal += items[sku].subtotal;
                                     }
                                 }
                             }
                         }
-                        if(hasOrd) monthlyStoresSet.add(c.code);
+                        if (hasOrd) monthlyStoresSet.add(c.code);
                     }
                 });
             }
@@ -1994,7 +2046,7 @@ _by Maulani_`;
             document.getElementById('monthly-total-rp').innerText = 'Rp ' + Math.round(monthlyTotalRp).toLocaleString('id-ID');
 
             let weeklyGridHtml = '';
-            for(let w=1; w<=5; w++) {
+            for (let w = 1; w <= 5; w++) {
                 weeklyGridHtml += `
                 <div class="bg-slate-50 p-2 rounded border">
                     <span class="font-bold text-slate-500 block">Mgg ${w}</span>
@@ -2020,10 +2072,9 @@ _by Maulani_`;
                 let itm = monthlySkuMap[sku];
                 monthlySkuHtml += `<div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-blue-700">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
             });
-            if(monthlySkuHtml === '') monthlySkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian untuk bulan ' + selectedMonth + '</div>';
+            if (monthlySkuHtml === '') monthlySkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian untuk bulan ' + selectedMonth + '</div>';
             document.getElementById('monthly-sku-summary').innerHTML = monthlySkuHtml;
 
-            // 2. ANNUAL CALCULATIONS (Bulanan Jan-Des ➔ Tahunan + Top SKU Tahunan)
             let annualTotalRp = 0;
             let annualMonthlyRp = new Array(12).fill(0);
             let annualMonthlyBox = new Array(12).fill(0);
@@ -2031,14 +2082,14 @@ _by Maulani_`;
 
             logs.forEach(log => {
                 let d = new Date(log.id);
-                if(d.getFullYear() == parseInt(year)) {
+                if (d.getFullYear() == parseInt(year)) {
                     let mIdx = d.getMonth();
                     annualMonthlyRp[mIdx] += log.totalRp;
                     annualMonthlyBox[mIdx] += log.totalBox;
                     annualTotalRp += log.totalRp;
-                    if(log.items) {
-                        for(let sku in log.items) {
-                            if(!annualSkuMap[sku]) annualSkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
+                    if (log.items) {
+                        for (let sku in log.items) {
+                            if (!annualSkuMap[sku]) annualSkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
                             annualSkuMap[sku].qty += log.items[sku].qty;
                             annualSkuMap[sku].subtotal += log.items[sku].subtotal;
                         }
@@ -2046,19 +2097,19 @@ _by Maulani_`;
                 }
             });
 
-            if(annualTotalRp === 0) {
+            if (annualTotalRp === 0) {
                 customers.forEach(c => {
-                    if(manualStoreWeeks[c.code]) {
-                        for(let w=1; w<=5; w++) {
+                    if (manualStoreWeeks[c.code]) {
+                        for (let w = 1; w <= 5; w++) {
                             let r = manualStoreWeeks[c.code][w]?.rp || 0;
                             let d = manualStoreWeeks[c.code][w]?.dus || 0;
                             annualTotalRp += r;
                             annualMonthlyRp[targetMonthIdx] += r;
                             annualMonthlyBox[targetMonthIdx] += d;
-                            if(manualStoreWeeks[c.code][w]?.items) {
+                            if (manualStoreWeeks[c.code][w]?.items) {
                                 let items = manualStoreWeeks[c.code][w].items;
-                                for(let sku in items) {
-                                    if(!annualSkuMap[sku]) annualSkuMap[sku] = { name: items[sku].name, qty: 0, subtotal: 0 };
+                                for (let sku in items) {
+                                    if (!annualSkuMap[sku]) annualSkuMap[sku] = { name: items[sku].name, qty: 0, subtotal: 0 };
                                     annualSkuMap[sku].qty += items[sku].qty;
                                     annualSkuMap[sku].subtotal += items[sku].subtotal;
                                 }
@@ -2100,7 +2151,7 @@ _by Maulani_`;
                 let itm = annualSkuMap[sku];
                 annualSkuHtml += `<div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-indigo-700">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
             });
-            if(annualSkuHtml === '') annualSkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian tahun ' + year + '</div>';
+            if (annualSkuHtml === '') annualSkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian tahun ' + year + '</div>';
             document.getElementById('annual-sku-summary').innerHTML = annualSkuHtml;
         }
 
@@ -2110,7 +2161,10 @@ _by Maulani_`;
             const salesName = (document.getElementById('staff-name')?.value || 'MAULANI').toUpperCase();
             const areaCode = (document.getElementById('area-code')?.value || 'KUDUS-01').toUpperCase();
 
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            } catch (e) {}
             let monthlyStoresSet = new Set();
             let monthlyTotalBox = 0;
             let monthlyTotalRp = 0;
@@ -2120,13 +2174,13 @@ _by Maulani_`;
 
             logs.forEach(log => {
                 let d = new Date(log.id);
-                if(d.getFullYear() == parseInt(year) && d.getMonth() === targetMonthIdx) {
+                if (d.getFullYear() == parseInt(year) && d.getMonth() === targetMonthIdx) {
                     monthlyStoresSet.add(log.storeCode);
                     monthlyTotalBox += log.totalBox;
                     monthlyTotalRp += log.totalRp;
-                    if(log.items) {
-                        for(let sku in log.items) {
-                            if(!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
+                    if (log.items) {
+                        for (let sku in log.items) {
+                            if (!monthlySkuMap[sku]) monthlySkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
                             monthlySkuMap[sku].qty += log.items[sku].qty;
                             monthlySkuMap[sku].subtotal += log.items[sku].subtotal;
                         }
@@ -2140,7 +2194,7 @@ _by Maulani_`;
                 let itm = monthlySkuMap[sku];
                 skuTxt += `${idx+1}. ${itm.name}: *${itm.qty} Dus* (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})\n`;
             });
-            if(skuTxt === '') skuTxt = '- (Belum ada rincian varian)\n';
+            if (skuTxt === '') skuTxt = '- (Belum ada rincian varian)\n';
 
             const text = `🏆 *LAPORAN REKAP BULANAN AICE*
 📅 Periode: ${selectedMonth.toUpperCase()} ${year}
@@ -2165,19 +2219,22 @@ _by Maulani_`;
             const salesName = (document.getElementById('staff-name')?.value || 'MAULANI').toUpperCase();
             const areaCode = (document.getElementById('area-code')?.value || 'KUDUS-01').toUpperCase();
 
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            } catch (e) {}
             let annualTotalRp = 0;
             let annualTotalBox = 0;
             let annualSkuMap = {};
 
             logs.forEach(log => {
                 let d = new Date(log.id);
-                if(d.getFullYear() == parseInt(year)) {
+                if (d.getFullYear() == parseInt(year)) {
                     annualTotalRp += log.totalRp;
                     annualTotalBox += log.totalBox;
-                    if(log.items) {
-                        for(let sku in log.items) {
-                            if(!annualSkuMap[sku]) annualSkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
+                    if (log.items) {
+                        for (let sku in log.items) {
+                            if (!annualSkuMap[sku]) annualSkuMap[sku] = { name: log.items[sku].name, qty: 0, subtotal: 0 };
                             annualSkuMap[sku].qty += log.items[sku].qty;
                             annualSkuMap[sku].subtotal += log.items[sku].subtotal;
                         }
@@ -2191,7 +2248,7 @@ _by Maulani_`;
                 let itm = annualSkuMap[sku];
                 topSkuTxt += `${idx+1}. ${itm.name}: *${itm.qty} Dus*\n`;
             });
-            if(topSkuTxt === '') topSkuTxt = '- (Belum ada data)\n';
+            if (topSkuTxt === '') topSkuTxt = '- (Belum ada data)\n';
 
             let q1 = annualTotalRp * 0.25; let q2 = annualTotalRp * 0.25; let q3 = annualTotalRp * 0.25; let q4 = annualTotalRp * 0.25;
 
@@ -2231,7 +2288,10 @@ _by Maulani_`;
             });
             document.getElementById('admin-day-selector').innerHTML = dayBtnsHtml;
 
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            } catch (e) {}
             let targetLogs = logs.filter(l => l.auditDay === adminReportDay);
 
             let contentHtml = '';
@@ -2244,8 +2304,8 @@ _by Maulani_`;
                 grandTotalRp += log.totalRp;
 
                 let itemsHtml = '';
-                if(log.items && Object.keys(log.items).length > 0) {
-                    for(let sku in log.items) {
+                if (log.items && Object.keys(log.items).length > 0) {
+                    for (let sku in log.items) {
                         let itm = log.items[sku];
                         itemsHtml += `<div class="text-[9px] text-slate-600 pl-2">- ${itm.name} (${sku}): ${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</div>`;
                     }
@@ -2257,7 +2317,7 @@ _by Maulani_`;
                 <div class="p-2.5 bg-slate-50 border rounded-xl text-xs space-y-1">
                     <div class="flex justify-between items-center cursor-pointer" onclick="toggleAdminLogDetail(${index})">
                         <div>
-                            <div class="font-bold text-slate-800">${no++}. ${log.storeCode} - ${log.storeName} 🔍</div>
+                            <div class="font-bold text-slate-800">${no++}. ${log.storeCode} - ${log.storeName}</div>
                             <div class="text-[10px] text-slate-500">Jadwal Asli: ${log.scheduledArea || '-'} | Minggu Ke-${log.weekNum || 1}</div>
                         </div>
                         <div class="text-right">
@@ -2272,7 +2332,7 @@ _by Maulani_`;
                 </div>`;
             });
 
-            if(contentHtml === '') {
+            if (contentHtml === '') {
                 contentHtml = '<div class="text-center text-xs text-slate-400 py-6">Belum ada transaksi tercatat pada hari ' + adminReportDay + '.</div>';
             }
 
@@ -2282,11 +2342,14 @@ _by Maulani_`;
 
         function toggleAdminLogDetail(idx) {
             const el = document.getElementById(`admin-log-detail-${idx}`);
-            if(el) el.classList.toggle('hidden');
+            if (el) el.classList.toggle('hidden');
         }
 
         function sendAdminDailyReportWA() {
-            let logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            let logs = [];
+            try {
+                logs = JSON.parse(localStorage.getItem('aice_transaction_logs_v1') || '[]');
+            } catch (e) {}
             let targetLogs = logs.filter(l => l.auditDay === adminReportDay);
             let rincianTxt = '';
             let grandTotalBox = 0;
@@ -2297,15 +2360,15 @@ _by Maulani_`;
                 grandTotalBox += log.totalBox;
                 grandTotalRp += log.totalRp;
                 rincianTxt += `${no++}. ${log.storeName} (${log.storeCode}) - *${log.totalBox} Box* (Rp ${Math.round(log.totalRp).toLocaleString('id-ID')})\n`;
-                if(log.items && Object.keys(log.items).length > 0) {
-                    for(let sku in log.items) {
+                if (log.items && Object.keys(log.items).length > 0) {
+                    for (let sku in log.items) {
                         let itm = log.items[sku];
                         rincianTxt += `   ▫️ ${itm.name}: ${itm.qty} Dus\n`;
                     }
                 }
             });
 
-            if(rincianTxt === '') {
+            if (rincianTxt === '') {
                 return showToast('Tidak ada data transaksi untuk dikirim pada hari ' + adminReportDay, 'error');
             }
 
@@ -2343,7 +2406,9 @@ _by Maulani_`;
         function clearHistory() {
             openConfirmModal('Reset Rekapan', 'Apakah Anda yakin ingin mereset seluruh data rekapan toko dan omzet sales?', () => {
                 manualStoreWeeks = {};
-                localStorage.removeItem('aice_transaction_logs_v1');
+                try {
+                    localStorage.removeItem('aice_transaction_logs_v1');
+                } catch (e) {}
                 saveToLocalStorage();
                 initReportScreen();
                 showToast('Data rekapan berhasil direset.');
@@ -2364,3 +2429,4 @@ _by Maulani_`;
     </script>
 </body>
 </html>
+```
