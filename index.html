@@ -59,54 +59,100 @@
         </div>
     </div>
 
-    <!-- MAIN MENU SCREEN (DASHBOARD) -->
-    <div id="main-menu-screen" class="hidden min-h-screen flex flex-col justify-between p-4 max-w-md mx-auto">
+    <!-- SIDEBAR DRAWER OVERLAY & MENU (HAMBURGER NAVIGATION) -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity duration-200"></div>
+    <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
         <div>
-            <header class="text-center py-6">
-                <div class="inline-flex items-center justify-center w-14 h-14 bg-red-600 text-white rounded-2xl text-xl font-bold mb-3 shadow-md shadow-red-600/30">
-                    A
+            <!-- Drawer Header -->
+            <div class="bg-gradient-to-r from-rose-600 to-red-700 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white text-rose-600 rounded-xl flex items-center justify-center font-extrabold text-xl shadow">A</div>
+                    <div>
+                        <h2 class="font-bold text-sm leading-tight">Aice System</h2>
+                        <p id="drawer-sales-info" class="text-[10px] text-rose-100">Dashboard Navigasi</p>
+                    </div>
                 </div>
-                <h1 class="text-xl font-bold text-slate-800">Aice Dashboard Utama</h1>
-                <p class="text-xs text-slate-500 mt-1">Silakan pilih menu operasional atau laporan</p>
-            </header>
-
-            <div class="space-y-3 mt-4">
-                <button onclick="goToScreen('operasional')" class="w-full bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-300 p-4 rounded-2xl shadow-sm transition flex items-center gap-4 text-left group">
-                    <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold text-lg group-hover:bg-rose-600 group-hover:text-white transition">
-                        <i data-lucide="store" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-bold text-sm text-slate-800">Menu Operasional</h2>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Audit Freezer, Stok, & Kirim WA</p>
-                    </div>
+                <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-rose-800/60 hover:bg-rose-900 text-white transition" title="Tutup Menu">
+                    <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
+            </div>
 
-                <button onclick="goToScreen('laporan')" class="w-full bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 p-4 rounded-2xl shadow-sm transition flex items-center gap-4 text-left group">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg group-hover:bg-blue-600 group-hover:text-white transition">
-                        <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+            <!-- Main Navigation Links (Accordion Style) -->
+            <div class="p-3 space-y-2 overflow-y-auto custom-scrollbar max-h-[calc(100vh-175px)]">
+                <p class="px-3 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Navigasi Aplikasi</p>
+
+                <!-- 1. ACCORDION MENU OPERASIONAL -->
+                <div class="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
+                    <button id="drawer-acc-op-btn" onclick="toggleDrawerAccordion('op')" class="w-full p-3 transition flex items-center justify-between text-left bg-rose-50 text-rose-700">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="store" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-xs">Menu Operasional</div>
+                                <div class="text-[10px] text-slate-500">Kunjungan, Pelanggan & Stok</div>
+                            </div>
+                        </div>
+                        <i id="drawer-acc-op-icon" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 rotate-180"></i>
+                    </button>
+                    <div id="drawer-acc-op-body" class="p-1.5 space-y-1 bg-white border-t border-slate-100">
+                        <button id="subnav-op-kunjungan" onclick="navigateOperational('pelanggan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-bold text-rose-700 bg-rose-50/80 flex items-center gap-2 text-left transition">
+                            <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i> Kunjungan Toko
+                        </button>
+                        <button id="subnav-op-stock" onclick="navigateOperational('stock'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
+                            <i data-lucide="boxes" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i> Master Stok
+                        </button>
                     </div>
-                    <div>
-                        <h2 class="font-bold text-sm text-slate-800">Menu Laporan Rekapan</h2>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Rekap Toko, Bulanan, Tahunan, & Setoran Admin</p>
+                </div>
+
+                <!-- 2. ACCORDION MENU LAPORAN REKAPAN -->
+                <div class="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
+                    <button id="drawer-acc-rep-btn" onclick="toggleDrawerAccordion('rep')" class="w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-xs">Menu Laporan Rekapan</div>
+                                <div class="text-[10px] text-slate-500">Pilih Jenis Laporan</div>
+                            </div>
+                        </div>
+                        <i id="drawer-acc-rep-icon" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
+                    </button>
+                    <div id="drawer-acc-rep-body" class="hidden p-1.5 space-y-1 bg-white border-t border-slate-100">
+                        <button id="subnav-rep-toko" onclick="navigateReport('toko'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
+                            <i data-lucide="store" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i> Rekap Toko
+                        </button>
+                        <button id="subnav-rep-bulanan" onclick="navigateReport('bulanan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i> Rekap Bulanan
+                        </button>
+                        <button id="subnav-rep-tahunan" onclick="navigateReport('tahunan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
+                            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i> Rekap Tahunan
+                        </button>
+                        <button id="subnav-rep-admin" onclick="navigateReport('admin'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
+                            <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-rose-600 shrink-0"></i> Setoran Harian Admin
+                        </button>
                     </div>
-                </button>
+                </div>
             </div>
         </div>
 
-        <div class="py-6 text-center">
-            <button onclick="logoutApp()" class="text-xs text-rose-600 font-semibold hover:underline inline-flex items-center gap-1">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar dari Aplikasi
+        <!-- Drawer Footer -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
+            <button onclick="closeDrawer(); logoutApp();" class="w-full py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center gap-2 transition">
+                <i data-lucide="log-out" class="w-4 h-4"></i> Keluar dari Aplikasi
             </button>
+            <p class="text-[10px] text-center text-slate-400">Aice Operational System • by Maulani</p>
         </div>
-    </div>
+    </aside>
 
     <!-- 1. SCREEN OPERASIONAL APP -->
     <div id="screen-operasional" class="hidden pb-24 md:pb-8">
         <header class="bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-md sticky top-0 z-30 px-4 py-3">
             <div class="max-w-3xl mx-auto flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <button onclick="goToScreen('menu')" class="p-1.5 rounded-lg bg-rose-800/60 hover:bg-rose-800 text-white transition" title="Kembali ke Menu Utama">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <button onclick="openDrawer()" class="p-2 rounded-xl bg-rose-800/70 hover:bg-rose-900 text-white transition active:scale-95" title="Buka Menu Navigasi">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <div>
                         <h1 class="font-bold text-base leading-tight">Menu Operasional</h1>
@@ -205,23 +251,13 @@
                         <label class="block text-[10px] text-slate-500 mb-0.5">Keterangan Toko</label>
                         <input type="text" id="store-status" value="BUKA" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-2 text-sm font-bold text-emerald-600 bg-emerald-50 text-center uppercase outline-none">
                     </div>
-                </div>
-            </section>
-
-            <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mt-2">Kelompok Master</h2>
-            <div class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-[11px] font-semibold overflow-x-auto gap-1">
-                <button onclick="switchTab('pelanggan')" id="btn-tab-pelanggan" class="flex-1 py-2.5 px-2 rounded-lg transition bg-blue-600 text-white flex items-center justify-center gap-1 whitespace-nowrap shadow">
-                    <i data-lucide="users" class="w-3.5 h-3.5"></i> Data Pelanggan
+            <!-- TABS PESANAN UTAMA (PELANGGAN, AUDIT, ORDER, KIRIM WA) -->
+            <div id="pesanan-tabs-bar" class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-[11px] font-semibold overflow-x-auto gap-1">
+                <button onclick="switchTab('pelanggan')" id="btn-tab-pelanggan" class="flex-1 py-2.5 px-2 rounded-lg transition bg-rose-600 text-white flex items-center justify-center gap-1 whitespace-nowrap shadow">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i> Pelanggan
                 </button>
-                <button onclick="switchTab('stock')" id="btn-tab-stock" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
-                    <i data-lucide="boxes" class="w-3.5 h-3.5"></i> Master Stok
-                </button>
-            </div>
-
-            <h2 class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1 mt-2">Kelompok Pesanan</h2>
-            <div class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-[11px] font-semibold overflow-x-auto gap-1">
                 <button onclick="switchTab('audit')" id="btn-tab-audit" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
-                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> Audit (Foto Satuan)
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> Audit
                 </button>
                 <button onclick="switchTab('order')" id="btn-tab-order" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
                     <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> Order
@@ -231,15 +267,15 @@
                 </button>
             </div>
 
-            <!-- TAB 0: MASTER PELANGGAN -->
+            <!-- TAB 0: MASTER PELANGGAN (DALAM ALUR KUNJUNGAN TOKO) -->
             <section id="tab-pelanggan" class="space-y-4">
                 <div class="bg-white p-4 rounded-xl shadow border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-center border-b pb-2">
-                        <h3 class="font-bold text-xs flex items-center gap-1"><i data-lucide="users" class="w-4 h-4 text-blue-600"></i> Master Data Pelanggan (130+ Toko Resmi)</h3>
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
+                        <h3 class="font-bold text-xs flex items-center gap-1"><i data-lucide="users" class="w-4 h-4 text-blue-600"></i> Pilih Pelanggan Kunjungan</h3>
                         <div class="flex gap-1">
-                            <button onclick="openAddDayModal()" class="bg-emerald-600 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3 h-3"></i> Tambah Hari</button>
-                            <button onclick="openAddCustomerModal()" class="bg-blue-600 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Tambah Toko</button>
-                            <button onclick="openDeleteCustomerModal()" class="bg-rose-600 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3 h-3"></i> Hapus Toko</button>
+                            <button onclick="openAddDayModal()" class="bg-emerald-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3 h-3"></i> Hari</button>
+                            <button onclick="openAddCustomerModal()" class="bg-blue-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Toko</button>
+                            <button onclick="openDeleteCustomerModal()" class="bg-rose-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3 h-3"></i> Hapus</button>
                         </div>
                     </div>
                     
@@ -247,10 +283,10 @@
                     <input type="text" id="search-customer" onkeyup="renderCustomers()" placeholder="Cari Kode Toko atau Nama Toko..." class="w-full text-xs border rounded-lg p-2 bg-slate-50 outline-none">
                     <div id="customer-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
-                <button onclick="switchTab('stock')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Lanjut ke Master Stok >></button>
+                <button onclick="switchTab('audit')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Lanjut ke Audit (Foto Satuan) >></button>
             </section>
 
-            <!-- TAB 1: MASTER STOK -->
+            <!-- TAB 1: MASTER STOK (DIAKSES LEWAT SIDEBAR) -->
             <section id="tab-stock" class="space-y-4 hidden">
                 <div class="bg-white p-4 rounded-xl shadow border border-slate-200">
                     <div class="flex justify-between items-center border-b pb-2 mb-3">
@@ -263,7 +299,7 @@
                     <input type="text" id="search-stock" onkeyup="renderMasterStock()" placeholder="Cari produk..." class="w-full text-xs border rounded-lg p-2 mb-3 bg-slate-50 outline-none">
                     <div id="master-stock-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
-                <button onclick="switchTab('audit')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Lanjut ke Audit >></button>
+                <button onclick="switchTab('pelanggan')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Kembali ke Kunjungan Toko >></button>
             </section>
 
             <!-- TAB 2: AUDIT FOTO (SATUAN) -->
@@ -321,12 +357,12 @@
         <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md sticky top-0 z-30 px-4 py-3">
             <div class="max-w-3xl mx-auto flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <button onclick="goToScreen('menu')" class="p-1.5 rounded-lg bg-blue-800/60 hover:bg-blue-800 text-white transition" title="Kembali ke Menu Utama">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <button onclick="openDrawer()" class="p-2 rounded-xl bg-blue-800/70 hover:bg-blue-900 text-white transition active:scale-95" title="Buka Menu Navigasi">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <div>
-                        <h1 class="font-bold text-base leading-tight">Menu Laporan Rekapan</h1>
-                        <p class="text-[10px] text-blue-100">Rekap Toko, Bulanan, Tahunan &amp; Setoran Admin</p>
+                        <h1 id="report-header-title" class="font-bold text-base leading-tight">Rekap Toko</h1>
+                        <p id="report-header-subtitle" class="text-[10px] text-blue-100">Input & Pantau Box Mingguan per Toko</p>
                     </div>
                 </div>
                 <div class="flex gap-1">
@@ -341,16 +377,8 @@
         </header>
 
         <main class="max-w-3xl mx-auto p-4 space-y-4">
-            <div class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-xs font-semibold gap-1">
-                <button onclick="switchReportSubMenu('toko')" id="btn-sub-toko" class="flex-1 py-2.5 px-3 rounded-lg transition bg-blue-600 text-white flex items-center justify-center gap-1 shadow">
-                    <i data-lucide="store" class="w-4 h-4"></i> Rekap Toko
-                </button>
-                <button onclick="switchReportSubMenu('omzet')" id="btn-sub-omzet" class="flex-1 py-2.5 px-3 rounded-lg transition text-slate-600 flex items-center justify-center gap-1">
-                    <i data-lucide="trending-up" class="w-4 h-4"></i> Bulanan, Tahunan &amp; Admin
-                </button>
-            </div>
-
-            <div id="sub-menu-toko" class="space-y-4">
+            <!-- 1. TAMPILAN KHUSUS: REKAP TOKO -->
+            <div id="rep-view-toko" class="space-y-4">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
                     <div class="flex flex-col sm:flex-row justify-between gap-2 items-center border-b pb-2">
                         <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="filter" class="w-4 h-4 text-blue-600"></i> Pilih Hari &amp; Periode Laporan Toko</h3>
@@ -373,7 +401,8 @@
                 <div id="report-store-container" class="space-y-3"></div>
             </div>
 
-            <div id="sub-menu-omzet" class="space-y-4 hidden">
+            <!-- 2. TAMPILAN KHUSUS: REKAP BULANAN -->
+            <div id="rep-view-bulanan" class="space-y-4 hidden">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2">
                         <div>
@@ -420,12 +449,15 @@
 
                     <div class="border-t pt-3 space-y-1.5">
                         <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU Bulan Ini):</span>
-                        <div id="monthly-sku-summary" class="space-y-1 max-h-48 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
+                        <div id="monthly-sku-summary" class="space-y-1 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <!-- 3. TAMPILAN KHUSUS: REKAP TAHUNAN -->
+            <div id="rep-view-tahunan" class="space-y-4 hidden">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex justify-between items-center border-b pb-2">
                         <div>
@@ -459,17 +491,20 @@
 
                     <div class="border-t pt-3 space-y-1.5">
                         <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU 1 Tahun):</span>
-                        <div id="annual-sku-summary" class="space-y-1 max-h-48 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
+                        <div id="annual-sku-summary" class="space-y-1 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
+            <!-- 4. TAMPILAN KHUSUS: SETORAN HARIAN ADMIN -->
+            <div id="rep-view-admin" class="space-y-4 hidden">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
                     <div class="flex justify-between items-center border-b pb-2">
                         <div>
                             <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600"></i> Laporan Setoran Harian Admin</h3>
-                            <p class="text-[10px] text-slate-500">Berdasarkan kunjungan &amp; transaksi aktual pada hari tersebut</p>
+                            <p class="text-[10px] text-slate-500">Rincian orderan toko & jumlah varian pada hari terpilih</p>
                         </div>
                         <button onclick="sendAdminDailyReportWA()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow">
                             <i data-lucide="send" class="w-3 h-3"></i> Kirim Setoran Admin
@@ -478,11 +513,25 @@
 
                     <div id="admin-day-selector" class="flex gap-1 overflow-x-auto pb-1 text-[11px]"></div>
 
-                    <div class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1" id="admin-daily-report-content"></div>
+                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl flex justify-between items-center font-bold text-xs">
+                        <span class="text-rose-900">Grand Total Setoran Hari Ini:</span>
+                        <span id="admin-grand-total" class="text-rose-600 text-sm">0 Box (Rp 0)</span>
+                    </div>
 
-                    <div class="bg-slate-50 border p-3 rounded-xl flex justify-between items-center font-bold text-xs">
-                        <span>Grand Total Setoran Hari Ini:</span>
-                        <span id="admin-grand-total" class="text-rose-600">0 Box (Rp 0)</span>
+                    <!-- Rincian Rekap Total per Varian Hari Ini -->
+                    <div class="bg-indigo-50/70 border border-indigo-100 p-3 rounded-xl space-y-2">
+                        <div class="text-[11px] font-bold text-indigo-900 flex items-center gap-1 border-b border-indigo-200 pb-1">
+                            <i data-lucide="package" class="w-3.5 h-3.5"></i> Total Rekap Varian / Item Hari Ini:
+                        </div>
+                        <div id="admin-daily-variant-summary" class="space-y-1 text-[11px]"></div>
+                    </div>
+
+                    <!-- Rincian Per Toko & Orderannya -->
+                    <div class="space-y-2">
+                        <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                            <i data-lucide="store" class="w-3.5 h-3.5 text-slate-500"></i> Rincian Orderan Per Toko:
+                        </div>
+                        <div class="space-y-2.5 max-h-[60vh] overflow-y-auto custom-scrollbar pr-1" id="admin-daily-report-content"></div>
                     </div>
                 </div>
             </div>
@@ -642,26 +691,109 @@
         }
 
         function logoutApp() {
+            closeDrawer();
             setAuthSession(false);
             const passInput = document.getElementById('passwordInput');
             if (passInput) passInput.value = '';
             checkAuth();
         }
 
+        function openDrawer() {
+            const backdrop = document.getElementById('drawer-backdrop');
+            const drawer = document.getElementById('nav-drawer');
+            const salesName = document.getElementById('staff-name')?.value?.trim();
+            const areaCode = document.getElementById('area-code')?.value?.trim();
+            const infoEl = document.getElementById('drawer-sales-info');
+            if (infoEl) {
+                if (salesName || areaCode) {
+                    infoEl.innerText = [salesName, areaCode].filter(Boolean).join(' • ').toUpperCase();
+                } else {
+                    infoEl.innerText = 'Dashboard Navigasi';
+                }
+            }
+            if (backdrop) backdrop.classList.remove('hidden');
+            if (drawer) drawer.classList.remove('-translate-x-full');
+            lucide.createIcons();
+        }
+
+        function closeDrawer() {
+            const backdrop = document.getElementById('drawer-backdrop');
+            const drawer = document.getElementById('nav-drawer');
+            if (backdrop) backdrop.classList.add('hidden');
+            if (drawer) drawer.classList.add('-translate-x-full');
+        }
+
+        function toggleDrawerAccordion(group) {
+            const body = document.getElementById(`drawer-acc-${group}-body`);
+            const icon = document.getElementById(`drawer-acc-${group}-icon`);
+            if (!body || !icon) return;
+            const isHidden = body.classList.contains('hidden');
+            if (isHidden) {
+                body.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        function updateDrawerActiveState(screenName, subKey = '') {
+            const opBtn = document.getElementById('drawer-acc-op-btn');
+            const repBtn = document.getElementById('drawer-acc-rep-btn');
+            if (!opBtn || !repBtn) return;
+
+            // Reset subnav styles
+            ['subnav-op-kunjungan', 'subnav-op-stock', 'subnav-rep-toko', 'subnav-rep-bulanan', 'subnav-rep-tahunan', 'subnav-rep-admin'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition';
+            });
+
+            if (screenName === 'operasional') {
+                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-rose-50 text-rose-700';
+                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700';
+                document.getElementById('drawer-acc-op-body')?.classList.remove('hidden');
+                document.getElementById('drawer-acc-op-icon')?.classList.add('rotate-180');
+
+                const activeSubId = subKey === 'stock' ? 'subnav-op-stock' : 'subnav-op-kunjungan';
+                const activeSub = document.getElementById(activeSubId);
+                if (activeSub) activeSub.className = 'w-full px-3 py-2 rounded-lg text-xs font-bold text-rose-700 bg-rose-50/80 flex items-center gap-2 text-left transition';
+            } else if (screenName === 'laporan') {
+                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-blue-50 text-blue-700';
+                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700';
+                document.getElementById('drawer-acc-rep-body')?.classList.remove('hidden');
+                document.getElementById('drawer-acc-rep-icon')?.classList.add('rotate-180');
+
+                const activeSubId = `subnav-rep-${subKey || 'toko'}`;
+                const activeSub = document.getElementById(activeSubId);
+                if (activeSub) activeSub.className = 'w-full px-3 py-2 rounded-lg text-xs font-bold text-blue-700 bg-blue-50/80 flex items-center gap-2 text-left transition';
+            }
+        }
+
+        function navigateOperational(subTab) {
+            goToScreen('operasional');
+            switchTab(subTab);
+        }
+
+        function navigateReport(reportType) {
+            goToScreen('laporan');
+            switchReportSubMenu(reportType);
+        }
+
         function checkAuth() {
             const isAuth = getAuthSession();
 
             const loginScreen = document.getElementById('login-screen');
-            const mainMenu = document.getElementById('main-menu-screen');
             const opScreen = document.getElementById('screen-operasional');
             const repScreen = document.getElementById('screen-laporan');
 
             if (isAuth) {
                 if (loginScreen) loginScreen.classList.add('hidden');
-                if (mainMenu) mainMenu.classList.remove('hidden');
+                if (opScreen && repScreen && opScreen.classList.contains('hidden') && repScreen.classList.contains('hidden')) {
+                    navigateOperational('pelanggan');
+                }
             } else {
+                closeDrawer();
                 if (loginScreen) loginScreen.classList.remove('hidden');
-                if (mainMenu) mainMenu.classList.add('hidden');
                 if (opScreen) opScreen.classList.add('hidden');
                 if (repScreen) repScreen.classList.add('hidden');
                 const passInput = document.getElementById('passwordInput');
@@ -674,16 +806,15 @@
                 checkAuth();
                 return;
             }
-            document.getElementById('main-menu-screen').classList.add('hidden');
             document.getElementById('screen-operasional').classList.add('hidden');
             document.getElementById('screen-laporan').classList.add('hidden');
 
-            if (screenName === 'menu') {
-                document.getElementById('main-menu-screen').classList.remove('hidden');
-            } else if (screenName === 'operasional') {
+            if (screenName === 'operasional' || screenName === 'menu') {
                 document.getElementById('screen-operasional').classList.remove('hidden');
+                updateDrawerActiveState('operasional', 'pelanggan');
             } else if (screenName === 'laporan') {
                 document.getElementById('screen-laporan').classList.remove('hidden');
+                updateDrawerActiveState('laporan', 'toko');
                 initReportScreen();
             }
             lucide.createIcons();
@@ -1121,9 +1252,20 @@
             const activeBtn = document.getElementById('btn-tab-' + tab);
             if (activeTab) activeTab.classList.remove('hidden');
             
-            let bg = tab === 'wa' ? 'bg-emerald-600' : (tab === 'order' || tab === 'audit' ? 'bg-rose-600' : 'bg-blue-600');
+            const pesananBar = document.getElementById('pesanan-tabs-bar');
+            if (pesananBar) {
+                if (tab === 'stock') {
+                    pesananBar.classList.add('hidden');
+                } else {
+                    pesananBar.classList.remove('hidden');
+                }
+            }
+
+            let bg = tab === 'wa' ? 'bg-emerald-600' : 'bg-rose-600';
             if (activeBtn) activeBtn.className = `flex-1 py-2.5 px-2 rounded-lg transition text-white flex items-center justify-center gap-1 whitespace-nowrap shadow ${bg}`;
             
+            updateDrawerActiveState('operasional', tab);
+
             if (tab === 'order') renderOrderList();
             if (tab === 'wa') updateReportText();
         }
@@ -1280,6 +1422,7 @@
             updateReportText();
             saveToLocalStorage();
             showToast(`Toko ${name} (${area}) terpilih!`);
+            switchTab('audit');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1757,25 +1900,47 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
         }
 
         function switchReportSubMenu(sub) {
-            const btnToko = document.getElementById('btn-sub-toko');
-            const btnOmzet = document.getElementById('btn-sub-omzet');
-            const divToko = document.getElementById('sub-menu-toko');
-            const divOmzet = document.getElementById('sub-menu-omzet');
+            const views = {
+                toko: {
+                    el: document.getElementById('rep-view-toko'),
+                    title: 'Rekap Toko',
+                    sub: 'Input & Pantau Box Mingguan per Toko'
+                },
+                bulanan: {
+                    el: document.getElementById('rep-view-bulanan'),
+                    title: 'Rekap Bulanan',
+                    sub: 'Akumulasi Harian, Mingguan & Top SKU 1 Bulan'
+                },
+                tahunan: {
+                    el: document.getElementById('rep-view-tahunan'),
+                    title: 'Rekap Tahunan',
+                    sub: 'Akumulasi Jan-Des, Quarter & Top SKU 1 Tahun'
+                },
+                admin: {
+                    el: document.getElementById('rep-view-admin'),
+                    title: 'Setoran Harian Admin',
+                    sub: 'Rincian Orderan Toko & Varian Per Hari'
+                }
+            };
 
-            if (sub === 'toko') {
-                btnToko.className = 'flex-1 py-2.5 px-3 rounded-lg transition bg-blue-600 text-white flex items-center justify-center gap-1 shadow';
-                btnOmzet.className = 'flex-1 py-2.5 px-3 rounded-lg transition text-slate-600 flex items-center justify-center gap-1';
-                divToko.classList.remove('hidden');
-                divOmzet.classList.add('hidden');
-                renderReportStoreData();
-            } else {
-                btnOmzet.className = 'flex-1 py-2.5 px-3 rounded-lg transition bg-indigo-600 text-white flex items-center justify-center gap-1 shadow';
-                btnToko.className = 'flex-1 py-2.5 px-3 rounded-lg transition text-slate-600 flex items-center justify-center gap-1';
-                divOmzet.classList.remove('hidden');
-                divToko.classList.add('hidden');
-                renderOmzetSalesData();
-                renderAdminDailyReport();
-            }
+            Object.keys(views).forEach(key => {
+                if (views[key].el) views[key].el.classList.add('hidden');
+            });
+
+            const target = views[sub] || views.toko;
+            if (target.el) target.el.classList.remove('hidden');
+
+            const headerTitle = document.getElementById('report-header-title');
+            const headerSub = document.getElementById('report-header-subtitle');
+            if (headerTitle) headerTitle.innerText = target.title;
+            if (headerSub) headerSub.innerText = target.sub;
+
+            updateDrawerActiveState('laporan', sub);
+
+            if (sub === 'toko') renderReportStoreData();
+            if (sub === 'bulanan' || sub === 'tahunan') renderOmzetSalesData();
+            if (sub === 'admin') renderAdminDailyReport();
+
             lucide.createIcons();
         }
 
@@ -2283,7 +2448,7 @@ _by Maulani_`;
             let dayBtnsHtml = '';
             ['SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'].forEach(day => {
                 const active = (adminReportDay === day);
-                const cls = active ? 'bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] shadow' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-2.5 py-1 rounded-lg text-[11px]';
+                const cls = active ? 'bg-indigo-600 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] shadow whitespace-nowrap' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-2.5 py-1.5 rounded-lg text-[11px] whitespace-nowrap';
                 dayBtnsHtml += `<button onclick="setAdminReportDay('${day}')" class="${cls}">${day}</button>`;
             });
             document.getElementById('admin-day-selector').innerHTML = dayBtnsHtml;
@@ -2297,9 +2462,10 @@ _by Maulani_`;
             let contentHtml = '';
             let grandTotalBox = 0;
             let grandTotalRp = 0;
+            let dayVariantMap = {};
             let no = 1;
 
-            targetLogs.forEach((log, index) => {
+            targetLogs.forEach((log) => {
                 grandTotalBox += log.totalBox;
                 grandTotalRp += log.totalRp;
 
@@ -2307,42 +2473,60 @@ _by Maulani_`;
                 if (log.items && Object.keys(log.items).length > 0) {
                     for (let sku in log.items) {
                         let itm = log.items[sku];
-                        itemsHtml += `<div class="text-[9px] text-slate-600 pl-2">- ${itm.name} (${sku}): ${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</div>`;
+                        itemsHtml += `<div class="text-[10px] text-slate-700 pl-2 py-0.5 flex justify-between border-b border-slate-100 last:border-0"><span>• [${sku}] ${itm.name}</span> <span class="font-bold text-slate-900">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
+                        
+                        if (!dayVariantMap[sku]) {
+                            dayVariantMap[sku] = { name: itm.name, qty: 0, subtotal: 0 };
+                        }
+                        dayVariantMap[sku].qty += itm.qty;
+                        dayVariantMap[sku].subtotal += itm.subtotal;
                     }
                 } else {
-                    itemsHtml = `<div class="text-[9px] text-slate-400 pl-2 italic">Rincian varian tidak tersedia</div>`;
+                    itemsHtml = `<div class="text-[10px] text-slate-400 pl-2 italic">Rincian varian tidak tersedia</div>`;
                 }
 
                 contentHtml += `
-                <div class="p-2.5 bg-slate-50 border rounded-xl text-xs space-y-1">
-                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleAdminLogDetail(${index})">
+                <div class="p-3 bg-white border border-slate-200 rounded-xl text-xs space-y-2 shadow-xs">
+                    <div class="flex justify-between items-start border-b border-slate-100 pb-1.5">
                         <div>
                             <div class="font-bold text-slate-800">${no++}. ${log.storeCode} - ${log.storeName}</div>
-                            <div class="text-[10px] text-slate-500">Jadwal Asli: ${log.scheduledArea || '-'} | Minggu Ke-${log.weekNum || 1}</div>
+                            <div class="text-[10px] text-slate-500">Jadwal Rute: ${log.scheduledArea || '-'} | Minggu Ke-${log.weekNum || 1}</div>
                         </div>
                         <div class="text-right">
                             <span class="font-bold text-rose-600 block">${log.totalBox} Box</span>
-                            <span class="text-[10px] text-slate-500">Rp ${Math.round(log.totalRp).toLocaleString('id-ID')}</span>
+                            <span class="text-[10px] text-slate-600 font-medium">Rp ${Math.round(log.totalRp).toLocaleString('id-ID')}</span>
                         </div>
                     </div>
-                    <div id="admin-log-detail-${index}" class="hidden pt-1 border-t mt-1 space-y-0.5">
-                        <div class="text-[10px] font-bold text-indigo-700">Rincian Varian Tanggal Ini:</div>
+                    <div class="bg-slate-50 p-2 rounded-lg space-y-0.5">
+                        <div class="text-[10px] font-bold text-indigo-700 mb-1">Rincian Item / Varian Orderan:</div>
                         ${itemsHtml}
                     </div>
                 </div>`;
             });
 
             if (contentHtml === '') {
-                contentHtml = '<div class="text-center text-xs text-slate-400 py-6">Belum ada transaksi tercatat pada hari ' + adminReportDay + '.</div>';
+                contentHtml = '<div class="text-center text-xs text-slate-400 py-8 bg-slate-50 rounded-xl border border-dashed">Belum ada transaksi tercatat pada hari ' + adminReportDay + '.</div>';
             }
 
+            let variantSummaryHtml = '';
+            const sortedSkus = Object.keys(dayVariantMap).sort((a, b) => dayVariantMap[b].qty - dayVariantMap[a].qty);
+            if (sortedSkus.length > 0) {
+                sortedSkus.forEach((sku, idx) => {
+                    const v = dayVariantMap[sku];
+                    variantSummaryHtml += `
+                    <div class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-indigo-100 text-[10px]">
+                        <span class="font-medium text-slate-700"><b>${idx + 1}.</b> [${sku}] ${v.name}</span>
+                        <span class="font-bold text-indigo-700">${v.qty} Box (Rp ${Math.round(v.subtotal).toLocaleString('id-ID')})</span>
+                    </div>`;
+                });
+            } else {
+                variantSummaryHtml = '<div class="text-[10px] text-slate-400 italic text-center py-2">Belum ada varian terjual pada hari ' + adminReportDay + '</div>';
+            }
+
+            document.getElementById('admin-daily-variant-summary').innerHTML = variantSummaryHtml;
             document.getElementById('admin-daily-report-content').innerHTML = contentHtml;
             document.getElementById('admin-grand-total').innerText = `${grandTotalBox} Box (Rp ${Math.round(grandTotalRp).toLocaleString('id-ID')})`;
-        }
-
-        function toggleAdminLogDetail(idx) {
-            const el = document.getElementById(`admin-log-detail-${idx}`);
-            if (el) el.classList.toggle('hidden');
+            lucide.createIcons();
         }
 
         function sendAdminDailyReportWA() {
