@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aice Operational & Report System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aice Operational &amp; Report System</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
                         aiceRed: '#e11d48',
-                        aiceDark: '#0f172a'
+                        aiceDark: '#060913'
                     },
                     fontFamily: { sans: ['Inter', 'sans-serif'] }
                 }
@@ -21,33 +22,220 @@
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060913;
+            color: #f8fafc;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* iPhone iOS Ultra-Clear Dark Glassmorphism & Interactive Light Effects */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 14% 12%, rgba(244, 63, 94, 0.34) 0%, transparent 44%),
+                radial-gradient(circle at 86% 82%, rgba(56, 189, 248, 0.30) 0%, transparent 46%),
+                radial-gradient(circle at 52% 46%, rgba(139, 92, 246, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 38%),
+                #060913;
+        }
+
+        /* Interactive Finger / Pointer Spotlight Layer */
+        #finger-light-glow {
+            position: fixed;
+            inset: 0;
+            z-index: 45;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            background: radial-gradient(
+                260px circle at var(--touch-x, 50%) var(--touch-y, 50%),
+                rgba(255, 255, 255, 0.14),
+                rgba(244, 63, 94, 0.08) 40%,
+                rgba(56, 189, 248, 0.05) 65%,
+                transparent 80%
+            );
+            mix-blend-mode: screen;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.16);
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow:
+                0 12px 36px -6px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+                inset 0 0 24px rgba(255, 255, 255, 0.02);
+        }
+
+        .glass-recessed {
+            background: rgba(255, 255, 255, 0.035);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow:
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+                0 4px 16px rgba(0, 0, 0, 0.22);
+            color: #f8fafc;
+        }
+
+        .glass-thick {
+            background: rgba(10, 15, 28, 0.52);
+            backdrop-filter: blur(36px) saturate(190%);
+            -webkit-backdrop-filter: blur(36px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+        }
+
+        .glass-header {
+            background: rgba(9, 13, 24, 0.34);
+            backdrop-filter: blur(32px) saturate(185%);
+            -webkit-backdrop-filter: blur(32px) saturate(185%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow:
+                0 6px 28px rgba(0, 0, 0, 0.32),
+                inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-dock {
+            background: rgba(13, 19, 34, 0.38);
+            backdrop-filter: blur(34px) saturate(195%);
+            -webkit-backdrop-filter: blur(34px) saturate(195%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow:
+                0 16px 40px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.30);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.045);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .glass-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .glass-input:focus {
+            border-color: rgba(244, 63, 94, 0.75);
+            box-shadow:
+                0 0 0 3px rgba(244, 63, 94, 0.22),
+                0 0 18px rgba(244, 63, 94, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        select option {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Specular Shimmer & Luminous Touch Feedback on Interactive Buttons & Menus */
+        button, .glass-recessed {
+            position: relative;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 85%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.34) 50%,
+                transparent 80%
+            );
+            transform: skewX(-22deg);
+            pointer-events: none;
+            transition: none;
+        }
+
+        button:active::after, button.menu-light-flash::after {
+            left: 145%;
+            transition: left 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        button:active {
+            box-shadow:
+                0 0 22px rgba(255, 255, 255, 0.24),
+                inset 0 0 12px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Tap Light Burst Circle */
+        .tap-light-ripple {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 60;
+            transform: translate(-50%, -50%) scale(0.2);
+            background: radial-gradient(
+                circle,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(244, 63, 94, 0.24) 42%,
+                rgba(56, 189, 248, 0.12) 68%,
+                transparent 75%
+            );
+            mix-blend-mode: screen;
+            animation: tapLightPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes tapLightPulse {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.65);
+            }
+        }
+
         .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 9999px; }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
+<body class="bg-[#060913] text-slate-100 min-h-screen selection:bg-rose-500/30 selection:text-rose-200">
+    <!-- Ambient Obsidian Mesh Glow -->
+    <div class="ambient-bg"></div>
+    <!-- Interactive Finger / Cursor Light Spotlight -->
+    <div id="finger-light-glow"></div>
 
-    <!-- LOGIN SCREEN WRAPPER -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-900 z-50 flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 border border-slate-100">
+    <!-- LOGIN SCREEN WRAPPER (iOS Lock Screen Glass) -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060913]/55 backdrop-blur-2xl">
+        <div class="glass-thick w-full max-w-md rounded-3xl p-8">
             <div class="text-center mb-8">
-                <div class="inline-flex items-center justify-center w-16 h-16 bg-red-600 text-white rounded-2xl text-2xl font-bold mb-4 shadow-lg shadow-red-600/30">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-rose-500 to-red-600 text-white rounded-2xl text-2xl font-extrabold mb-4 shadow-lg shadow-rose-500/30 border border-white/25">
                     A
                 </div>
-                <h1 class="text-2xl font-bold text-slate-800">Aice Operational System</h1>
-                <p class="text-sm text-slate-500 mt-1">Silakan masukkan password untuk mengakses aplikasi</p>
+                <h1 class="text-2xl font-bold text-white tracking-tight">Aice Operational System</h1>
+                <p class="text-sm text-slate-300/80 mt-1">Silakan masukkan password untuk mengakses aplikasi</p>
             </div>
 
             <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
                 <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Password Akses</label>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">Password Akses</label>
                     <input type="password" id="passwordInput" required placeholder="Masukkan password..." 
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500 text-slate-800 placeholder-slate-400 text-sm transition">
+                        class="glass-input w-full px-4 py-3.5 rounded-2xl outline-none text-sm transition">
                 </div>
 
-                <button type="submit" class="w-full py-3 px-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl shadow-lg shadow-red-600/30 transition duration-200 text-sm">
+                <button type="submit" class="w-full py-3.5 px-4 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 active:scale-[0.98] text-white font-semibold rounded-2xl shadow-lg shadow-rose-500/30 border border-white/20 transition duration-200 text-sm">
                     Masuk ke Aplikasi
                 </button>
             </form>
@@ -59,77 +247,77 @@
     </div>
 
     <!-- SIDEBAR DRAWER OVERLAY & MENU (HAMBURGER NAVIGATION) -->
-    <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity duration-200"></div>
-    <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between">
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-200"></div>
+    <aside id="nav-drawer" class="fixed top-0 left-0 bottom-0 w-72 max-w-[82vw] glass-thick z-50 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between rounded-r-3xl">
         <div>
             <!-- Drawer Header -->
-            <div class="bg-gradient-to-r from-rose-600 to-red-700 text-white p-4 flex items-center justify-between">
+            <div class="bg-gradient-to-r from-rose-500/35 to-red-600/25 border-b border-white/15 text-white p-4 flex items-center justify-between rounded-tr-3xl">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-white text-rose-600 rounded-xl flex items-center justify-center font-extrabold text-xl shadow">A</div>
+                    <div class="w-10 h-10 bg-gradient-to-br from-rose-500 to-red-600 text-white rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-lg border border-white/25">A</div>
                     <div>
-                        <h2 class="font-bold text-sm leading-tight">Aice System</h2>
-                        <p id="drawer-sales-info" class="text-[10px] text-rose-100">Dashboard Navigasi</p>
+                        <h2 class="font-bold text-sm leading-tight text-white">Aice System</h2>
+                        <p id="drawer-sales-info" class="text-[10px] text-rose-200/90">Dashboard Navigasi</p>
                     </div>
                 </div>
-                <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-rose-800/60 hover:bg-rose-900 text-white transition" title="Tutup Menu">
+                <button onclick="closeDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition" title="Tutup Menu">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <!-- Main Navigation Links (Accordion Style) -->
-            <div class="p-3 space-y-2 overflow-y-auto custom-scrollbar max-h-[calc(100vh-175px)]">
+            <div class="p-3 space-y-2.5 overflow-y-auto custom-scrollbar max-h-[calc(100vh-175px)]">
                 <p class="px-3 pt-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Navigasi Aplikasi</p>
 
                 <!-- 1. ACCORDION MENU OPERASIONAL -->
-                <div class="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
-                    <button id="drawer-acc-op-btn" onclick="toggleDrawerAccordion('op')" class="w-full p-3 transition flex items-center justify-between text-left bg-rose-50 text-rose-700">
+                <div class="rounded-2xl border border-white/15 bg-white/[0.03] overflow-hidden">
+                    <button id="drawer-acc-op-btn" onclick="toggleDrawerAccordion('op')" class="w-full p-3 transition flex items-center justify-between text-left bg-rose-500/20 text-rose-200">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shrink-0">
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/80 text-white flex items-center justify-center shrink-0 shadow border border-white/20">
                                 <i data-lucide="store" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-xs">Menu Operasional</div>
-                                <div class="text-[10px] text-slate-500">Kunjungan, Pelanggan & Stok</div>
+                                <div class="font-bold text-xs text-white">Menu Operasional</div>
+                                <div class="text-[10px] text-slate-300/80">Kunjungan, Pelanggan &amp; Stok</div>
                             </div>
                         </div>
                         <i id="drawer-acc-op-icon" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200 rotate-180"></i>
                     </button>
-                    <div id="drawer-acc-op-body" class="p-1.5 space-y-1 bg-white border-t border-slate-100">
-                        <button id="subnav-op-kunjungan" onclick="navigateOperational('pelanggan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-bold text-rose-700 bg-rose-50/80 flex items-center gap-2 text-left transition">
+                    <div id="drawer-acc-op-body" class="p-1.5 space-y-1 bg-black/20 border-t border-white/10">
+                        <button id="subnav-op-kunjungan" onclick="navigateOperational('pelanggan'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-bold text-rose-200 bg-rose-500/25 border border-rose-400/30 flex items-center gap-2 text-left transition">
                             <i data-lucide="clipboard-check" class="w-3.5 h-3.5 shrink-0"></i> Kunjungan Toko
                         </button>
-                        <button id="subnav-op-stock" onclick="navigateOperational('stock'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
-                            <i data-lucide="boxes" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i> Master Stok
+                        <button id="subnav-op-stock" onclick="navigateOperational('stock'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition">
+                            <i data-lucide="boxes" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i> Master Stok
                         </button>
                     </div>
                 </div>
 
                 <!-- 2. ACCORDION MENU LAPORAN REKAPAN -->
-                <div class="rounded-xl border border-slate-100 bg-slate-50/50 overflow-hidden">
-                    <button id="drawer-acc-rep-btn" onclick="toggleDrawerAccordion('rep')" class="w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700">
+                <div class="rounded-2xl border border-white/15 bg-white/[0.03] overflow-hidden">
+                    <button id="drawer-acc-rep-btn" onclick="toggleDrawerAccordion('rep')" class="w-full p-3 transition flex items-center justify-between text-left hover:bg-white/10 text-slate-200">
                         <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                            <div class="w-8 h-8 rounded-xl bg-sky-500/25 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0">
                                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <div class="font-bold text-xs">Menu Laporan Rekapan</div>
-                                <div class="text-[10px] text-slate-500">Pilih Jenis Laporan</div>
+                                <div class="font-bold text-xs text-white">Menu Laporan Rekapan</div>
+                                <div class="text-[10px] text-slate-300/80">Pilih Jenis Laporan</div>
                             </div>
                         </div>
                         <i id="drawer-acc-rep-icon" data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-200"></i>
                     </button>
-                    <div id="drawer-acc-rep-body" class="hidden p-1.5 space-y-1 bg-white border-t border-slate-100">
-                        <button id="subnav-rep-toko" onclick="navigateReport('toko'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
-                            <i data-lucide="store" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i> Rekap Toko
+                    <div id="drawer-acc-rep-body" class="hidden p-1.5 space-y-1 bg-black/20 border-t border-white/10">
+                        <button id="subnav-rep-toko" onclick="navigateReport('toko'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition">
+                            <i data-lucide="store" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i> Rekap Toko
                         </button>
-                        <button id="subnav-rep-bulanan" onclick="navigateReport('bulanan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
-                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i> Rekap Bulanan
+                        <button id="subnav-rep-bulanan" onclick="navigateReport('bulanan'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i> Rekap Bulanan
                         </button>
-                        <button id="subnav-rep-tahunan" onclick="navigateReport('tahunan'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
-                            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i> Rekap Tahunan
+                        <button id="subnav-rep-tahunan" onclick="navigateReport('tahunan'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition">
+                            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i> Rekap Tahunan
                         </button>
-                        <button id="subnav-rep-admin" onclick="navigateReport('admin'); closeDrawer();" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition">
-                            <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-rose-600 shrink-0"></i> Setoran Harian Admin
+                        <button id="subnav-rep-admin" onclick="navigateReport('admin'); closeDrawer();" class="w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition">
+                            <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i> Setoran Harian Admin
                         </button>
                     </div>
                 </div>
@@ -137,8 +325,8 @@
         </div>
 
         <!-- Drawer Footer -->
-        <div class="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
-            <button onclick="closeDrawer(); logoutApp();" class="w-full py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs flex items-center justify-center gap-2 transition">
+        <div class="p-4 border-t border-white/15 bg-black/25 space-y-2 rounded-br-3xl">
+            <button onclick="closeDrawer(); logoutApp();" class="w-full py-2.5 px-3 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/30 font-bold text-xs flex items-center justify-center gap-2 transition">
                 <i data-lucide="log-out" class="w-4 h-4"></i> Keluar dari Aplikasi
             </button>
             <p class="text-[10px] text-center text-slate-400">Aice Operational System • by Maulani</p>
@@ -146,37 +334,37 @@
     </aside>
 
     <!-- 1. SCREEN OPERASIONAL APP -->
-    <div id="screen-operasional" class="hidden pb-24 md:pb-8">
-        <header class="bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-md sticky top-0 z-30 px-4 py-3">
+    <div id="screen-operasional" class="hidden pb-28">
+        <header class="glass-header text-white sticky top-0 z-30 px-4 py-3">
             <div class="max-w-3xl mx-auto flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <button onclick="openDrawer()" class="p-2 rounded-xl bg-rose-800/70 hover:bg-rose-900 text-white transition active:scale-95" title="Buka Menu Navigasi">
+                    <button onclick="openDrawer()" class="p-2 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition active:scale-95" title="Buka Menu Navigasi">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <div>
-                        <h1 class="font-bold text-base leading-tight">Menu Operasional</h1>
-                        <p class="text-[10px] text-rose-100">Audit & Order Digital</p>
+                        <h1 class="font-bold text-base leading-tight text-white">Menu Operasional</h1>
+                        <p class="text-[10px] text-rose-200/90">Audit &amp; Order Digital</p>
                     </div>
                 </div>
                 
                 <div class="flex items-center gap-1.5">
-                    <button onclick="undoAction()" id="btn-undo" disabled class="text-xs bg-rose-800/40 text-rose-300 px-2 py-1.5 rounded-lg flex items-center gap-1 transition opacity-50 cursor-not-allowed">
+                    <button onclick="undoAction()" id="btn-undo" disabled class="text-xs bg-white/5 text-slate-400 border border-white/10 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition opacity-50 cursor-not-allowed">
                         <i data-lucide="undo-2" class="w-3.5 h-3.5"></i> Undo
                     </button>
 
                     <div class="relative">
-                        <button onclick="toggleDataMenu()" class="text-xs bg-rose-800 hover:bg-rose-900 text-rose-100 px-2 py-1.5 rounded-lg flex items-center gap-1 transition">
-                            <i data-lucide="database" class="w-3.5 h-3.5"></i> Data <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                        <button onclick="toggleDataMenu()" class="text-xs bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition">
+                            <i data-lucide="database" class="w-3.5 h-3.5 text-sky-400"></i> Data <i data-lucide="chevron-down" class="w-3 h-3"></i>
                         </button>
-                        <div id="data-dropdown" class="hidden absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg border border-slate-200 py-1 text-slate-700 text-xs z-50">
-                            <button onclick="backupData()" class="w-full text-left px-3 py-2 hover:bg-slate-100 flex items-center gap-2"><i data-lucide="download" class="w-3.5 h-3.5 text-blue-600"></i> Backup (.json)</button>
-                            <button onclick="document.getElementById('restore-file').click()" class="w-full text-left px-3 py-2 hover:bg-slate-100 flex items-center gap-2"><i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-600"></i> Pulihkan Data</button>
-                            <button onclick="clearAppCache()" class="w-full text-left px-3 py-2 hover:bg-rose-50 text-rose-600 flex items-center gap-2 border-t"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Cache</button>
+                        <div id="data-dropdown" class="hidden absolute right-0 mt-2 w-44 glass-thick rounded-2xl py-1 text-slate-100 text-xs z-50">
+                            <button onclick="backupData()" class="w-full text-left px-3 py-2.5 hover:bg-white/10 flex items-center gap-2"><i data-lucide="download" class="w-3.5 h-3.5 text-sky-400"></i> Backup (.json)</button>
+                            <button onclick="document.getElementById('restore-file').click()" class="w-full text-left px-3 py-2.5 hover:bg-white/10 flex items-center gap-2"><i data-lucide="upload" class="w-3.5 h-3.5 text-emerald-400"></i> Pulihkan Data</button>
+                            <button onclick="clearAppCache()" class="w-full text-left px-3 py-2.5 hover:bg-rose-500/20 text-rose-300 flex items-center gap-2 border-t border-white/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Cache</button>
                         </div>
                     </div>
                     <input type="file" id="restore-file" accept=".json" class="hidden" onchange="restoreData(event)">
 
-                    <button onclick="resetAllForms()" class="text-xs bg-rose-800 hover:bg-rose-900 text-rose-100 px-2 py-1.5 rounded-lg flex items-center gap-1 transition" title="Reset Form">
+                    <button onclick="resetAllForms()" class="text-xs bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 px-2.5 py-1.5 rounded-xl flex items-center gap-1 transition" title="Reset Form">
                         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                     </button>
                 </div>
@@ -184,166 +372,169 @@
         </header>
 
         <main class="max-w-3xl mx-auto p-4 space-y-4">
-            <section class="bg-white p-3 rounded-xl shadow-sm border border-slate-200 space-y-2">
-                <h2 class="font-bold text-slate-800 text-xs flex items-center gap-1.5 border-b pb-1.5">
-                    <i data-lucide="store" class="w-3.5 h-3.5 text-rose-600"></i> Informasi Audit & Toko
+            <section class="glass-card p-3.5 rounded-3xl space-y-2.5">
+                <h2 class="font-bold text-white text-xs flex items-center gap-1.5 border-b border-white/10 pb-2">
+                    <i data-lucide="store" class="w-3.5 h-3.5 text-rose-400"></i> Informasi Audit &amp; Toko
                 </h2>
-                <div class="space-y-2 text-xs">
+                <div class="space-y-2.5 text-xs">
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Hari Kunjungan *</label>
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Hari Kunjungan *</label>
                             <div class="relative">
-                                <input type="text" id="audit-day" placeholder="SENIN" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-semibold pr-6 outline-none">
-                                <button onclick="resetField('audit-day')" class="absolute right-1.5 top-1.5 text-slate-400 hover:text-slate-700"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
+                                <input type="text" id="audit-day" placeholder="SENIN" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-semibold pr-7 outline-none">
+                                <button onclick="resetField('audit-day')" class="absolute right-2 top-2 text-slate-400 hover:text-white"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Waktu Sistem</label>
-                            <div id="audit-date" class="bg-slate-50 border rounded p-1.5 text-[10px] text-slate-600 font-medium truncate"></div>
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Waktu Sistem</label>
+                            <div id="audit-date" class="glass-recessed rounded-xl p-2 text-[10px] text-slate-200 font-medium truncate"></div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <div class="flex items-center gap-1 bg-slate-50 border rounded px-2 py-1">
-                            <span class="text-[10px] text-slate-500">Harian Ke-</span>
-                            <input type="number" id="daily-visit" value="1" min="1" onchange="updateReportText(); saveToLocalStorage();" class="w-full bg-transparent font-bold text-rose-600 text-xs outline-none">
+                        <div class="flex items-center gap-1.5 glass-recessed rounded-xl px-2.5 py-1.5">
+                            <span class="text-[10px] text-slate-300 whitespace-nowrap">Harian Ke-</span>
+                            <input type="number" id="daily-visit" value="1" min="1" onchange="updateReportText(); saveToLocalStorage();" class="w-full bg-transparent font-bold text-rose-400 text-xs outline-none">
                         </div>
-                        <div class="flex items-center gap-1 bg-slate-50 border rounded px-2 py-1">
-                            <span class="text-[10px] text-slate-500">Minggu Ke-</span>
-                            <input type="number" id="week-number" value="1" min="1" max="5" onchange="updateReportText(); saveToLocalStorage();" class="w-full bg-transparent font-bold text-blue-600 text-xs outline-none">
+                        <div class="flex items-center gap-1.5 glass-recessed rounded-xl px-2.5 py-1.5">
+                            <span class="text-[10px] text-slate-300 whitespace-nowrap">Minggu Ke-</span>
+                            <input type="number" id="week-number" value="1" min="1" max="5" onchange="updateReportText(); saveToLocalStorage();" class="w-full bg-transparent font-bold text-sky-400 text-xs outline-none">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Kode Area *</label>
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Kode Area *</label>
                             <div class="relative">
-                                <input type="text" id="area-code" placeholder="KUDUS-01" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-semibold pr-6 outline-none">
-                                <button onclick="resetField('area-code')" class="absolute right-1.5 top-1.5 text-slate-400 hover:text-slate-700"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
+                                <input type="text" id="area-code" placeholder="KUDUS-01" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-semibold pr-7 outline-none">
+                                <button onclick="resetField('area-code')" class="absolute right-2 top-2 text-slate-400 hover:text-white"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
                             </div>
                         </div>
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Nama Sales *</label>
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Nama Sales *</label>
                             <div class="relative">
-                                <input type="text" id="staff-name" placeholder="Nama Sales" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-semibold pr-6 outline-none">
-                                <button onclick="resetField('staff-name')" class="absolute right-1.5 top-1.5 text-slate-400 hover:text-slate-700"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
+                                <input type="text" id="staff-name" placeholder="Nama Sales" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-semibold pr-7 outline-none">
+                                <button onclick="resetField('staff-name')" class="absolute right-2 top-2 text-slate-400 hover:text-white"><i data-lucide="rotate-ccw" class="w-3 h-3"></i></button>
                             </div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-[90px_2fr_1.2fr] gap-2">
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Kode Toko</label>
-                            <input type="text" id="store-code" placeholder="ID Toko" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-bold text-slate-800 outline-none">
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Kode Toko</label>
+                            <input type="text" id="store-code" placeholder="ID Toko" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-bold text-white outline-none">
                         </div>
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">Nama Toko *</label>
-                            <input type="text" id="store-name" placeholder="Nama Toko" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-bold text-slate-800 outline-none">
+                            <label class="block text-[10px] text-slate-300 mb-0.5">Nama Toko *</label>
+                            <input type="text" id="store-name" placeholder="Nama Toko" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-bold text-white outline-none">
                         </div>
                         <div>
-                            <label class="block text-[10px] text-slate-500 mb-0.5">ID Freezer</label>
-                            <input type="text" id="freezer-id" placeholder="Freezer" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-1.5 text-xs font-semibold text-slate-700 outline-none">
+                            <label class="block text-[10px] text-slate-300 mb-0.5">ID Freezer</label>
+                            <input type="text" id="freezer-id" placeholder="Freezer" oninput="updateReportText(); saveToLocalStorage();" class="glass-input w-full rounded-xl p-2 text-xs font-semibold text-slate-100 outline-none">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-[10px] text-slate-500 mb-0.5">Keterangan Toko</label>
-                        <input type="text" id="store-status" value="BUKA" oninput="updateReportText(); saveToLocalStorage();" class="w-full border rounded p-2 text-sm font-bold text-emerald-600 bg-emerald-50 text-center uppercase outline-none">
+                        <label class="block text-[10px] text-slate-300 mb-0.5">Keterangan Toko</label>
+                        <input type="text" id="store-status" value="BUKA" oninput="updateReportText(); saveToLocalStorage();" class="w-full rounded-xl p-2.5 text-sm font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-400/35 text-center uppercase outline-none">
                     </div>
-            <!-- TABS PESANAN UTAMA (PELANGGAN, AUDIT, ORDER, KIRIM WA) -->
-            <div id="pesanan-tabs-bar" class="bg-white p-1 rounded-xl shadow-sm border border-slate-200 flex text-[11px] font-semibold overflow-x-auto gap-1">
-                <button onclick="switchTab('pelanggan')" id="btn-tab-pelanggan" class="flex-1 py-2.5 px-2 rounded-lg transition bg-rose-600 text-white flex items-center justify-center gap-1 whitespace-nowrap shadow">
+                </div>
+            </section>
+
+            <!-- iOS SEGMENTED CONTROL (PELANGGAN, AUDIT, ORDER, KIRIM WA) -->
+            <div id="pesanan-tabs-bar" class="glass-card p-1.5 rounded-2xl flex text-[11px] font-semibold overflow-x-auto gap-1">
+                <button onclick="switchTab('pelanggan')" id="btn-tab-pelanggan" class="flex-1 py-2.5 px-2 rounded-xl transition bg-gradient-to-r from-rose-500 to-red-600 text-white flex items-center justify-center gap-1 whitespace-nowrap shadow-md shadow-rose-500/25 border border-white/25">
                     <i data-lucide="users" class="w-3.5 h-3.5"></i> Pelanggan
                 </button>
-                <button onclick="switchTab('audit')" id="btn-tab-audit" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
+                <button onclick="switchTab('audit')" id="btn-tab-audit" class="flex-1 py-2.5 px-2 rounded-xl transition text-slate-300 hover:text-white flex items-center justify-center gap-1 whitespace-nowrap">
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> Audit
                 </button>
-                <button onclick="switchTab('order')" id="btn-tab-order" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
+                <button onclick="switchTab('order')" id="btn-tab-order" class="flex-1 py-2.5 px-2 rounded-xl transition text-slate-300 hover:text-white flex items-center justify-center gap-1 whitespace-nowrap">
                     <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> Order
                 </button>
-                <button onclick="switchTab('wa')" id="btn-tab-wa" class="flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap">
+                <button onclick="switchTab('wa')" id="btn-tab-wa" class="flex-1 py-2.5 px-2 rounded-xl transition text-slate-300 hover:text-white flex items-center justify-center gap-1 whitespace-nowrap">
                     <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim WA
                 </button>
             </div>
 
             <!-- TAB 0: MASTER PELANGGAN (DALAM ALUR KUNJUNGAN TOKO) -->
             <section id="tab-pelanggan" class="space-y-4">
-                <div class="bg-white p-4 rounded-xl shadow border border-slate-200 space-y-3">
-                    <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-2">
-                        <h3 class="font-bold text-xs flex items-center gap-1"><i data-lucide="users" class="w-4 h-4 text-blue-600"></i> Pilih Pelanggan Kunjungan</h3>
-                        <div class="flex gap-1">
-                            <button onclick="openAddDayModal()" class="bg-emerald-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3 h-3"></i> Hari</button>
-                            <button onclick="openAddCustomerModal()" class="bg-blue-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Toko</button>
-                            <button onclick="openDeleteCustomerModal()" class="bg-rose-600 text-white text-[10px] px-2 py-1.5 rounded-lg font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3 h-3"></i> Hapus</button>
+                <div class="glass-card p-4 rounded-3xl space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-white/10 pb-2.5">
+                        <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4 text-sky-400"></i> Pilih Pelanggan Kunjungan</h3>
+                        <div class="flex gap-1.5">
+                            <button onclick="openAddDayModal()" class="bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/35 text-[10px] px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3 h-3"></i> Hari</button>
+                            <button onclick="openAddCustomerModal()" class="bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/35 text-[10px] px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1"><i data-lucide="user-plus" class="w-3 h-3"></i> Toko</button>
+                            <button onclick="openDeleteCustomerModal()" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/35 text-[10px] px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3 h-3"></i> Hapus</button>
                         </div>
                     </div>
                     
-                    <div id="day-buttons-container" class="flex gap-1 overflow-x-auto pb-1 text-[11px]"></div>
-                    <input type="text" id="search-customer" onkeyup="renderCustomers()" placeholder="Cari Kode Toko atau Nama Toko..." class="w-full text-xs border rounded-lg p-2 bg-slate-50 outline-none">
+                    <div id="day-buttons-container" class="flex gap-1.5 overflow-x-auto pb-1 text-[11px]"></div>
+                    <input type="text" id="search-customer" onkeyup="renderCustomers()" placeholder="Cari Kode Toko atau Nama Toko..." class="glass-input w-full text-xs rounded-xl p-2.5 outline-none">
                     <div id="customer-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
-                <button onclick="switchTab('audit')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Lanjut ke Audit (Foto Satuan) >></button>
+                <button onclick="switchTab('audit')" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold py-3.5 rounded-2xl shadow-lg transition">Lanjut ke Audit (Foto Satuan) &gt;&gt;</button>
             </section>
 
-            <!-- TAB 1: MASTER STOK (DIAKSES LEWAT SIDEBAR) -->
+            <!-- TAB 1: MASTER STOK (DIAKSES LEWAT SIDEBAR / DOCK) -->
             <section id="tab-stock" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow border border-slate-200">
-                    <div class="flex justify-between items-center border-b pb-2 mb-3">
-                        <h3 class="font-bold text-xs flex items-center gap-1"><i data-lucide="boxes" class="w-4 h-4 text-blue-600"></i> Master Stok & Harga Nota Aice</h3>
-                        <div class="flex gap-1">
-                            <button onclick="openAddVariantModal()" class="bg-emerald-600 text-white text-[10px] px-2 py-1 rounded font-bold">+ Varian Baru</button>
-                            <button onclick="resetMasterStock()" class="text-[10px] bg-rose-100 text-rose-700 px-2 py-1 rounded font-bold">Reset 0</button>
+                <div class="glass-card p-4 rounded-3xl">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2.5 mb-3">
+                        <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="boxes" class="w-4 h-4 text-amber-400"></i> Master Stok &amp; Harga Nota Aice</h3>
+                        <div class="flex gap-1.5">
+                            <button onclick="openAddVariantModal()" class="bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-300 border border-emerald-400/35 text-[10px] px-2.5 py-1.5 rounded-xl font-bold">+ Varian Baru</button>
+                            <button onclick="resetMasterStock()" class="text-[10px] bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/35 px-2.5 py-1.5 rounded-xl font-bold">Reset 0</button>
                         </div>
                     </div>
-                    <input type="text" id="search-stock" onkeyup="renderMasterStock()" placeholder="Cari produk..." class="w-full text-xs border rounded-lg p-2 mb-3 bg-slate-50 outline-none">
+                    <input type="text" id="search-stock" onkeyup="renderMasterStock()" placeholder="Cari produk..." class="glass-input w-full text-xs rounded-xl p-2.5 mb-3 outline-none">
                     <div id="master-stock-list" class="space-y-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
-                <button onclick="switchTab('pelanggan')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Kembali ke Kunjungan Toko >></button>
+                <button onclick="switchTab('pelanggan')" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold py-3.5 rounded-2xl shadow-lg transition">Kembali ke Kunjungan Toko &gt;&gt;</button>
             </section>
 
             <!-- TAB 2: AUDIT FOTO (SATUAN) -->
             <section id="tab-audit" class="space-y-4 hidden">
-                <div class="bg-white p-3 rounded-xl shadow border border-slate-200 space-y-2">
-                    <h3 class="font-bold text-xs border-b pb-1.5 mb-1 flex items-center gap-1"><i data-lucide="camera" class="w-3.5 h-3.5 text-rose-600"></i> Foto Audit Satuan (Tanpa Grid)</h3>
-                    <p class="text-[10px] text-slate-500 mb-2">Setiap foto otomatis dilengkapi cap waktu (timestamp).</p>
+                <div class="glass-card p-3.5 rounded-3xl space-y-2.5">
+                    <h3 class="font-bold text-xs text-white border-b border-white/10 pb-2 mb-1 flex items-center gap-1.5"><i data-lucide="camera" class="w-3.5 h-3.5 text-rose-400"></i> Foto Audit Satuan (Tanpa Grid)</h3>
+                    <p class="text-[10px] text-slate-300/80 mb-2">Setiap foto otomatis dilengkapi cap waktu (timestamp).</p>
                     
                     <div class="grid grid-cols-3 gap-2" id="photo-slots-container"></div>
                 </div>
-                <button onclick="switchTab('order')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl mt-2">Lanjut ke Order >></button>
+                <button onclick="switchTab('order')" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold py-3.5 rounded-2xl shadow-lg mt-2 transition">Lanjut ke Order &gt;&gt;</button>
             </section>
 
             <!-- TAB 3: ORDER -->
             <section id="tab-order" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow border border-slate-200">
-                    <h3 class="font-bold text-xs border-b pb-2 mb-3 flex items-center gap-1"><i data-lucide="shopping-cart" class="w-4 h-4 text-rose-600"></i> Pemesanan (Hanya Stok > 0)</h3>
-                    <input type="text" id="search-order" onkeyup="renderOrderList()" placeholder="Cari varian..." class="w-full text-xs border rounded-lg p-2 mb-3 bg-slate-50 outline-none">
-                    <div id="order-list" class="space-y-1 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
+                <div class="glass-card p-4 rounded-3xl">
+                    <h3 class="font-bold text-xs text-white border-b border-white/10 pb-2.5 mb-3 flex items-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4 text-rose-400"></i> Pemesanan (Hanya Stok &gt; 0)</h3>
+                    <input type="text" id="search-order" onkeyup="renderOrderList()" placeholder="Cari varian..." class="glass-input w-full text-xs rounded-xl p-2.5 mb-3 outline-none">
+                    <div id="order-list" class="space-y-1.5 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                 </div>
-                <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl space-y-2">
-                    <div class="text-[11px] font-bold text-rose-900 border-b border-rose-200 pb-1">Rincian Pilihan Order:</div>
-                    <div id="order-summary-items" class="text-[10px] text-slate-700 space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
+                <div class="glass-card bg-rose-500/10 border-rose-400/30 p-3.5 rounded-3xl space-y-2">
+                    <div class="text-[11px] font-bold text-rose-200 border-b border-rose-400/25 pb-1.5">Rincian Pilihan Order:</div>
+                    <div id="order-summary-items" class="text-[10px] text-slate-200 space-y-1 max-h-32 overflow-y-auto custom-scrollbar">
                         <span class="text-slate-400 italic">Belum ada item dipilih</span>
                     </div>
-                    <div class="border-t border-rose-200 pt-2 flex justify-between font-bold text-xs text-rose-900">
+                    <div class="border-t border-rose-400/25 pt-2 flex justify-between font-bold text-xs text-rose-200">
                         <span>Total Dus: <span id="total-dus">0</span></span>
                         <span>Total: <span id="total-harga">Rp 0</span></span>
                     </div>
                 </div>
-                <button onclick="switchTab('wa')" class="w-full bg-slate-800 text-white text-xs font-bold py-3 rounded-xl">Lanjut ke Kirim WA >></button>
+                <button onclick="switchTab('wa')" class="w-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold py-3.5 rounded-2xl shadow-lg transition">Lanjut ke Kirim WA &gt;&gt;</button>
             </section>
 
             <!-- TAB 4: WA & KIRIM -->
             <section id="tab-wa" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow border border-slate-200 space-y-3">
-                    <h3 class="font-bold text-xs flex items-center gap-1 border-b pb-2"><i data-lucide="message-square" class="w-4 h-4 text-emerald-600"></i> Format Laporan WhatsApp</h3>
-                    <textarea id="wa-text" rows="12" readonly class="w-full font-mono text-[10px] bg-slate-50 border rounded p-2 outline-none"></textarea>
+                <div class="glass-card p-4 rounded-3xl space-y-3">
+                    <h3 class="font-bold text-xs text-white flex items-center gap-1.5 border-b border-white/10 pb-2.5"><i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i> Format Laporan WhatsApp</h3>
+                    <textarea id="wa-text" rows="12" readonly class="glass-recessed w-full font-mono text-[10px] text-slate-100 rounded-2xl p-3 outline-none"></textarea>
                     
-                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-xs text-emerald-900 space-y-1">
-                        <p class="font-bold flex items-center gap-1"><i data-lucide="sparkles" class="w-4 h-4"></i> Pengiriman Langsung Tanpa Download:</p>
-                        <p class="text-[11px] text-slate-700">Tombol di bawah akan mengirimkan teks laporan ringkas &amp; informatif beserta seluruh foto satuan ber-timestamp ke WhatsApp sekaligus merekam data ke Rekapan Laporan.</p>
+                    <div class="bg-emerald-500/15 border border-emerald-400/30 p-3.5 rounded-2xl text-xs text-emerald-200 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i> Pengiriman Langsung Tanpa Download:</p>
+                        <p class="text-[11px] text-slate-200/90">Tombol di bawah akan mengirimkan teks laporan ringkas &amp; informatif beserta seluruh foto satuan ber-timestamp ke WhatsApp sekaligus merekam data ke Rekapan Laporan.</p>
                     </div>
 
-                    <button id="btn-send-wa" onclick="sendWA()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl flex justify-center items-center gap-2 shadow text-xs">
+                    <button id="btn-send-wa" onclick="sendWA()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3.5 rounded-2xl flex justify-center items-center gap-2 shadow-lg shadow-emerald-500/25 border border-white/20 text-xs transition">
                         <i data-lucide="send" class="w-4 h-4"></i> Kirim Laporan &amp; Rekam ke Sistem
                     </button>
                 </div>
@@ -352,23 +543,23 @@
     </div>
 
     <!-- 2. SCREEN LAPORAN REKAPAN -->
-    <div id="screen-laporan" class="hidden pb-24 md:pb-8">
-        <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-md sticky top-0 z-30 px-4 py-3">
+    <div id="screen-laporan" class="hidden pb-28">
+        <header class="glass-header text-white sticky top-0 z-30 px-4 py-3">
             <div class="max-w-3xl mx-auto flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <button onclick="openDrawer()" class="p-2 rounded-xl bg-blue-800/70 hover:bg-blue-900 text-white transition active:scale-95" title="Buka Menu Navigasi">
+                    <button onclick="openDrawer()" class="p-2 rounded-2xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition active:scale-95" title="Buka Menu Navigasi">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                     <div>
-                        <h1 id="report-header-title" class="font-bold text-base leading-tight">Rekap Toko</h1>
-                        <p id="report-header-subtitle" class="text-[10px] text-blue-100">Input & Pantau Box Mingguan per Toko</p>
+                        <h1 id="report-header-title" class="font-bold text-base leading-tight text-white">Rekap Toko</h1>
+                        <p id="report-header-subtitle" class="text-[10px] text-sky-200/90">Input &amp; Pantau Box Mingguan per Toko</p>
                     </div>
                 </div>
-                <div class="flex gap-1">
-                    <button onclick="loadDemoData()" class="text-[10px] bg-blue-800 hover:bg-blue-900 text-white px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1" title="Muat Data Contoh">
+                <div class="flex gap-1.5">
+                    <button onclick="loadDemoData()" class="text-[10px] bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 border border-sky-400/35 px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1" title="Muat Data Contoh">
                         <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Data Contoh
                     </button>
-                    <button onclick="clearHistory()" class="text-[10px] bg-rose-800 hover:bg-rose-900 text-white px-2.5 py-1.5 rounded-lg font-bold flex items-center gap-1" title="Reset Data">
+                    <button onclick="clearHistory()" class="text-[10px] bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/35 px-2.5 py-1.5 rounded-xl font-bold flex items-center gap-1" title="Reset Data">
                         <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Reset
                     </button>
                 </div>
@@ -378,23 +569,23 @@
         <main class="max-w-3xl mx-auto p-4 space-y-4">
             <!-- 1. TAMPILAN KHUSUS: REKAP TOKO -->
             <div id="rep-view-toko" class="space-y-4">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row justify-between gap-2 items-center border-b pb-2">
-                        <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="filter" class="w-4 h-4 text-blue-600"></i> Pilih Hari &amp; Periode Laporan Toko</h3>
+                <div class="glass-card p-4 rounded-3xl space-y-3">
+                    <div class="flex flex-col sm:flex-row justify-between gap-2 items-center border-b border-white/10 pb-2.5">
+                        <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="filter" class="w-4 h-4 text-sky-400"></i> Pilih Hari &amp; Periode Laporan Toko</h3>
                         <div class="flex gap-2 w-full sm:w-auto">
-                            <select id="report-month" onchange="renderReportStoreData()" class="text-xs border rounded-lg p-1.5 bg-slate-50 font-medium outline-none">
+                            <select id="report-month" onchange="renderReportStoreData()" class="glass-input text-xs rounded-xl p-1.5 font-medium outline-none">
                                 <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
                                 <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
                                 <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
                                 <option value="Oktober">Oktober</option><option value="November" selected>November</option><option value="Desember">Desember</option>
                             </select>
-                            <select id="report-year" onchange="renderReportStoreData()" class="text-xs border rounded-lg p-1.5 bg-slate-50 font-medium outline-none">
+                            <select id="report-year" onchange="renderReportStoreData()" class="glass-input text-xs rounded-xl p-1.5 font-medium outline-none">
                                 <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                             </select>
                         </div>
                     </div>
-                    <div id="report-day-buttons" class="flex gap-1 overflow-x-auto pb-1 text-[11px]"></div>
-                    <input type="text" id="search-report-store" onkeyup="renderReportStoreData()" placeholder="Cari Nama Toko atau Kode Toko..." class="w-full text-xs border rounded-lg p-2 bg-slate-50 outline-none">
+                    <div id="report-day-buttons" class="flex gap-1.5 overflow-x-auto pb-1 text-[11px]"></div>
+                    <input type="text" id="search-report-store" onkeyup="renderReportStoreData()" placeholder="Cari Nama Toko atau Kode Toko..." class="glass-input w-full text-xs rounded-xl p-2.5 outline-none">
                 </div>
 
                 <div id="report-store-container" class="space-y-3"></div>
@@ -402,53 +593,53 @@
 
             <!-- 2. TAMPILAN KHUSUS: REKAP BULANAN -->
             <div id="rep-view-bulanan" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-2">
+                <div class="glass-card p-4 rounded-3xl space-y-4">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-white/10 pb-2.5">
                         <div>
-                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="calendar" class="w-4 h-4 text-blue-600"></i> Rekapitulasi Bulanan (Harian, Mingguan &amp; Top SKU)</h3>
-                            <p class="text-[10px] text-slate-500">Akumulasi transaksi dari harian ke mingguan dalam 1 bulan penuh</p>
+                            <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-sky-400"></i> Rekapitulasi Bulanan (Harian, Mingguan &amp; Top SKU)</h3>
+                            <p class="text-[10px] text-slate-300/80">Akumulasi transaksi dari harian ke mingguan dalam 1 bulan penuh</p>
                         </div>
                         <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <select id="monthly-summary-month" onchange="renderOmzetSalesData()" class="text-xs border rounded-lg p-1.5 bg-slate-50 font-medium outline-none">
+                            <select id="monthly-summary-month" onchange="renderOmzetSalesData()" class="glass-input text-xs rounded-xl p-1.5 font-medium outline-none">
                                 <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
                                 <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
                                 <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
                                 <option value="Oktober">Oktober</option><option value="November" selected>November</option><option value="Desember">Desember</option>
                             </select>
-                            <button onclick="sendMonthlySummaryWA()" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow whitespace-nowrap">
+                            <button onclick="sendMonthlySummaryWA()" class="bg-sky-500/80 hover:bg-sky-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow border border-white/20 whitespace-nowrap">
                                 <i data-lucide="send" class="w-3.5 h-3.5"></i> Kirim WA Bulanan
                             </button>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2 text-xs">
-                        <div class="bg-slate-50 p-2.5 rounded border">
-                            <span class="text-[10px] text-slate-500 block">Total Toko Order</span>
-                            <span id="monthly-total-stores" class="font-bold text-slate-800 text-sm">0 Toko</span>
+                        <div class="glass-recessed p-3 rounded-2xl">
+                            <span class="text-[10px] text-slate-300 block">Total Toko Order</span>
+                            <span id="monthly-total-stores" class="font-bold text-white text-sm">0 Toko</span>
                         </div>
-                        <div class="bg-slate-50 p-2.5 rounded border">
-                            <span class="text-[10px] text-slate-500 block">Total Box Terjual</span>
-                            <span id="monthly-total-box" class="font-bold text-blue-600 text-sm">0 Box</span>
+                        <div class="glass-recessed p-3 rounded-2xl">
+                            <span class="text-[10px] text-slate-300 block">Total Box Terjual</span>
+                            <span id="monthly-total-box" class="font-bold text-sky-400 text-sm">0 Box</span>
                         </div>
-                        <div class="col-span-2 bg-blue-50 border border-blue-200 p-3 rounded-xl flex justify-between items-center">
-                            <span class="font-bold text-blue-900 text-xs">Total Omzet Bulan Ini:</span>
-                            <span id="monthly-total-rp" class="font-bold text-rose-600 text-sm">Rp 0</span>
+                        <div class="col-span-2 bg-sky-500/15 border border-sky-400/30 p-3.5 rounded-2xl flex justify-between items-center">
+                            <span class="font-bold text-sky-200 text-xs">Total Omzet Bulan Ini:</span>
+                            <span id="monthly-total-rp" class="font-bold text-rose-300 text-sm">Rp 0</span>
                         </div>
                     </div>
 
                     <div>
-                        <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Rincian Mingguan (Minggu 1 s.d. 5):</span>
+                        <span class="text-[11px] font-bold text-slate-200 block mb-1.5">Rincian Mingguan (Minggu 1 s.d. 5):</span>
                         <div class="grid grid-cols-5 gap-1.5 text-center text-[10px]" id="monthly-weekly-grid"></div>
                     </div>
 
-                    <div class="border-t pt-3">
-                        <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Akumulasi Harian (Senin - Sabtu):</span>
+                    <div class="border-t border-white/10 pt-3">
+                        <span class="text-[11px] font-bold text-slate-200 block mb-1.5">Akumulasi Harian (Senin - Sabtu):</span>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="monthly-daily-grid"></div>
                     </div>
 
-                    <div class="border-t pt-3 space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU Bulan Ini):</span>
-                        <div id="monthly-sku-summary" class="space-y-1 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
+                    <div class="border-t border-white/10 pt-3 space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-200 block">Varian Terlaris (Top SKU Bulan Ini):</span>
+                        <div id="monthly-sku-summary" class="space-y-1.5 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
@@ -457,40 +648,40 @@
 
             <!-- 3. TAMPILAN KHUSUS: REKAP TAHUNAN -->
             <div id="rep-view-tahunan" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex justify-between items-center border-b pb-2">
+                <div class="glass-card p-4 rounded-3xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
                         <div>
-                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-600"></i> Rekapitulasi Tahunan (Bulanan Jan-Des &amp; Top SKU)</h3>
-                            <p class="text-[10px] text-slate-500">Akumulasi dari rekap bulanan ke tahunan penuh</p>
+                            <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="bar-chart-2" class="w-4 h-4 text-indigo-400"></i> Rekapitulasi Tahunan (Bulanan Jan-Des &amp; Top SKU)</h3>
+                            <p class="text-[10px] text-slate-300/80">Akumulasi dari rekap bulanan ke tahunan penuh</p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <select id="omzet-year" onchange="renderOmzetSalesData()" class="text-xs border rounded-lg px-2 py-1 bg-slate-50 font-bold outline-none">
+                            <select id="omzet-year" onchange="renderOmzetSalesData()" class="glass-input text-xs rounded-xl px-2.5 py-1.5 font-bold outline-none">
                                 <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                             </select>
-                            <button onclick="sendSalesOmzetWA()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow">
+                            <button onclick="sendSalesOmzetWA()" class="bg-emerald-500/80 hover:bg-emerald-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow border border-white/20">
                                 <i data-lucide="send" class="w-3 h-3"></i> Kirim WA Tahunan
                             </button>
                         </div>
                     </div>
 
                     <div>
-                        <span class="text-[11px] font-bold text-slate-700 block mb-1.5">Rincian Per Bulan (Januari - Desember):</span>
+                        <span class="text-[11px] font-bold text-slate-200 block mb-1.5">Rincian Per Bulan (Januari - Desember):</span>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs" id="annual-monthly-grid"></div>
                     </div>
 
-                    <div class="border-t pt-3 space-y-2 text-xs">
-                        <span class="text-[11px] font-bold text-slate-600 block">Rekap Omzet Quarter:</span>
+                    <div class="border-t border-white/10 pt-3 space-y-2 text-xs">
+                        <span class="text-[11px] font-bold text-slate-200 block">Rekap Omzet Quarter:</span>
                         <div class="grid grid-cols-2 gap-2" id="sales-quarter-grid"></div>
                         
-                        <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl flex justify-between items-center font-bold text-indigo-900">
+                        <div class="bg-indigo-500/15 border border-indigo-400/30 p-3.5 rounded-2xl flex justify-between items-center font-bold text-indigo-200">
                             <span>Total Omzet 1 Tahun (<span id="txt-current-year">2026</span>):</span>
                             <span id="sales-annual-total">Rp 0</span>
                         </div>
                     </div>
 
-                    <div class="border-t pt-3 space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-700 block">Varian Terlaris (Top SKU 1 Tahun):</span>
-                        <div id="annual-sku-summary" class="space-y-1 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
+                    <div class="border-t border-white/10 pt-3 space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-200 block">Varian Terlaris (Top SKU 1 Tahun):</span>
+                        <div id="annual-sku-summary" class="space-y-1.5 max-h-60 overflow-y-auto custom-scrollbar pr-1 text-[10px]">
                             <span class="text-slate-400 italic">Belum ada data transaksi</span>
                         </div>
                     </div>
@@ -499,36 +690,36 @@
 
             <!-- 4. TAMPILAN KHUSUS: SETORAN HARIAN ADMIN -->
             <div id="rep-view-admin" class="space-y-4 hidden">
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-4">
-                    <div class="flex justify-between items-center border-b pb-2">
+                <div class="glass-card p-4 rounded-3xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-white/10 pb-2.5">
                         <div>
-                            <h3 class="font-bold text-xs text-slate-800 flex items-center gap-1"><i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600"></i> Laporan Setoran Harian Admin</h3>
-                            <p class="text-[10px] text-slate-500">Rincian orderan toko & jumlah varian pada hari terpilih</p>
+                            <h3 class="font-bold text-xs text-white flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4 text-rose-400"></i> Laporan Setoran Harian Admin</h3>
+                            <p class="text-[10px] text-slate-300/80">Rincian orderan toko &amp; jumlah varian pada hari terpilih</p>
                         </div>
-                        <button onclick="sendAdminDailyReportWA()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 shadow">
+                        <button onclick="sendAdminDailyReportWA()" class="bg-indigo-500/80 hover:bg-indigo-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 shadow border border-white/20">
                             <i data-lucide="send" class="w-3 h-3"></i> Kirim Setoran Admin
                         </button>
                     </div>
 
-                    <div id="admin-day-selector" class="flex gap-1 overflow-x-auto pb-1 text-[11px]"></div>
+                    <div id="admin-day-selector" class="flex gap-1.5 overflow-x-auto pb-1 text-[11px]"></div>
 
-                    <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl flex justify-between items-center font-bold text-xs">
-                        <span class="text-rose-900">Grand Total Setoran Hari Ini:</span>
-                        <span id="admin-grand-total" class="text-rose-600 text-sm">0 Box (Rp 0)</span>
+                    <div class="bg-rose-500/15 border border-rose-400/30 p-3.5 rounded-2xl flex justify-between items-center font-bold text-xs">
+                        <span class="text-rose-200">Grand Total Setoran Hari Ini:</span>
+                        <span id="admin-grand-total" class="text-rose-300 text-sm">0 Box (Rp 0)</span>
                     </div>
 
                     <!-- Rincian Rekap Total per Varian Hari Ini -->
-                    <div class="bg-indigo-50/70 border border-indigo-100 p-3 rounded-xl space-y-2">
-                        <div class="text-[11px] font-bold text-indigo-900 flex items-center gap-1 border-b border-indigo-200 pb-1">
+                    <div class="bg-indigo-500/10 border border-indigo-400/25 p-3.5 rounded-2xl space-y-2">
+                        <div class="text-[11px] font-bold text-indigo-200 flex items-center gap-1.5 border-b border-indigo-400/20 pb-1.5">
                             <i data-lucide="package" class="w-3.5 h-3.5"></i> Total Rekap Varian / Item Hari Ini:
                         </div>
-                        <div id="admin-daily-variant-summary" class="space-y-1 text-[11px]"></div>
+                        <div id="admin-daily-variant-summary" class="space-y-1.5 text-[11px]"></div>
                     </div>
 
                     <!-- Rincian Per Toko & Orderannya -->
                     <div class="space-y-2">
-                        <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1">
-                            <i data-lucide="store" class="w-3.5 h-3.5 text-slate-500"></i> Rincian Orderan Per Toko:
+                        <div class="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="store" class="w-3.5 h-3.5 text-slate-400"></i> Rincian Orderan Per Toko:
                         </div>
                         <div class="space-y-2.5 max-h-[60vh] overflow-y-auto custom-scrollbar pr-1" id="admin-daily-report-content"></div>
                     </div>
@@ -537,103 +728,123 @@
         </main>
     </div>
 
+    <!-- FLOATING iPHONE GLASS BOTTOM DOCK (QUICK ONE-THUMB NAVIGATION) -->
+    <nav id="floating-glass-dock" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md glass-dock rounded-3xl px-2 py-1.5 flex items-center justify-around">
+        <button id="dock-btn-kunjungan" onclick="navigateOperational('pelanggan')" class="flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-bold text-rose-300 bg-rose-500/20 border border-rose-400/30 transition">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>Kunjungan</span>
+        </button>
+        <button id="dock-btn-stock" onclick="navigateOperational('stock')" class="flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-medium text-slate-300 hover:text-white transition">
+            <i data-lucide="boxes" class="w-4 h-4"></i>
+            <span>Stok</span>
+        </button>
+        <button id="dock-btn-toko" onclick="navigateReport('toko')" class="flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-medium text-slate-300 hover:text-white transition">
+            <i data-lucide="store" class="w-4 h-4"></i>
+            <span>Rekap Toko</span>
+        </button>
+        <button id="dock-btn-admin" onclick="navigateReport('admin')" class="flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-medium text-slate-300 hover:text-white transition">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+            <span>Setoran</span>
+        </button>
+    </nav>
+
     <!-- MODALS -->
-    <div id="modal-add-day" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-xl">
-            <h3 class="font-bold text-sm text-slate-800">Tambah Hari / Rute Baru</h3>
-            <input type="text" id="new-day-name" placeholder="Contoh: MINGGU" class="w-full text-xs border rounded-lg p-2.5 outline-none uppercase">
+    <div id="modal-add-day" class="hidden fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-thick rounded-3xl p-5 max-w-sm w-full space-y-3">
+            <h3 class="font-bold text-sm text-white">Tambah Hari / Rute Baru</h3>
+            <input type="text" id="new-day-name" placeholder="Contoh: MINGGU" class="glass-input w-full text-xs rounded-xl p-2.5 outline-none uppercase">
             <div class="flex gap-2 pt-2">
-                <button onclick="closeAddDayModal()" class="flex-1 bg-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">Batal</button>
-                <button onclick="saveNewDay()" class="flex-1 bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">Simpan</button>
+                <button onclick="closeAddDayModal()" class="flex-1 bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold py-2.5 rounded-2xl">Batal</button>
+                <button onclick="saveNewDay()" class="flex-1 bg-emerald-500/80 hover:bg-emerald-600 text-white border border-white/20 text-xs font-bold py-2.5 rounded-2xl">Simpan</button>
             </div>
         </div>
     </div>
 
-    <div id="modal-add-customer" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-5 max-w-md w-full space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
-            <h3 class="font-bold text-sm text-slate-800">Tambah Toko / Pelanggan Baru</h3>
-            <div class="space-y-2 text-xs">
+    <div id="modal-add-customer" class="hidden fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-thick rounded-3xl p-5 max-w-md w-full space-y-3 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <h3 class="font-bold text-sm text-white">Tambah Toko / Pelanggan Baru</h3>
+            <div class="space-y-2.5 text-xs">
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Kategori Hari</label>
-                    <select id="new-cust-area" class="w-full border rounded-lg p-2 bg-slate-50"></select>
+                    <label class="block font-medium text-slate-300 mb-1">Kategori Hari</label>
+                    <select id="new-cust-area" class="glass-input w-full rounded-xl p-2.5 outline-none"></select>
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Kode Toko *</label>
-                    <input type="text" id="new-cust-code" placeholder="Contoh: D9999" class="w-full border rounded-lg p-2 uppercase">
+                    <label class="block font-medium text-slate-300 mb-1">Kode Toko *</label>
+                    <input type="text" id="new-cust-code" placeholder="Contoh: D9999" class="glass-input w-full rounded-xl p-2.5 uppercase outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Nama Toko *</label>
-                    <input type="text" id="new-cust-name" placeholder="Nama Toko" class="w-full border rounded-lg p-2 uppercase">
+                    <label class="block font-medium text-slate-300 mb-1">Nama Toko *</label>
+                    <input type="text" id="new-cust-name" placeholder="Nama Toko" class="glass-input w-full rounded-xl p-2.5 uppercase outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">ID Freezer</label>
-                    <input type="text" id="new-cust-freezer" placeholder="Nomor Barcode Freezer" class="w-full border rounded-lg p-2 uppercase">
+                    <label class="block font-medium text-slate-300 mb-1">ID Freezer</label>
+                    <input type="text" id="new-cust-freezer" placeholder="Nomor Barcode Freezer" class="glass-input w-full rounded-xl p-2.5 uppercase outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Desa / Wilayah</label>
-                    <input type="text" id="new-cust-village" placeholder="Nama Desa" class="w-full border rounded-lg p-2 uppercase">
+                    <label class="block font-medium text-slate-300 mb-1">Desa / Wilayah</label>
+                    <input type="text" id="new-cust-village" placeholder="Nama Desa" class="glass-input w-full rounded-xl p-2.5 uppercase outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Nomor HP</label>
-                    <input type="text" id="new-cust-phone" placeholder="08xxxxxxxxxx" class="w-full border rounded-lg p-2">
+                    <label class="block font-medium text-slate-300 mb-1">Nomor HP</label>
+                    <input type="text" id="new-cust-phone" placeholder="08xxxxxxxxxx" class="glass-input w-full rounded-xl p-2.5 outline-none">
                 </div>
             </div>
             <div class="flex gap-2 pt-2">
-                <button onclick="closeAddCustomerModal()" class="flex-1 bg-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">Batal</button>
-                <button onclick="saveNewCustomer()" class="flex-1 bg-blue-600 text-white text-xs font-bold py-2 rounded-xl">Simpan Toko</button>
+                <button onclick="closeAddCustomerModal()" class="flex-1 bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold py-2.5 rounded-2xl">Batal</button>
+                <button onclick="saveNewCustomer()" class="flex-1 bg-sky-500/80 hover:bg-sky-600 text-white border border-white/20 text-xs font-bold py-2.5 rounded-2xl">Simpan Toko</button>
             </div>
         </div>
     </div>
 
-    <div id="modal-delete-customer" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-5 max-w-md w-full space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b pb-2">
-                <h3 class="font-bold text-sm text-slate-800 flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i> Hapus Data Pelanggan / Toko</h3>
-                <button onclick="closeDeleteCustomerModal()" class="text-slate-400 hover:text-slate-700 text-xs font-bold">Tutup</button>
+    <div id="modal-delete-customer" class="hidden fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-thick rounded-3xl p-5 max-w-md w-full space-y-3 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <div class="flex justify-between items-center border-b border-white/10 pb-2">
+                <h3 class="font-bold text-sm text-white flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i> Hapus Data Pelanggan / Toko</h3>
+                <button onclick="closeDeleteCustomerModal()" class="text-slate-300 hover:text-white text-xs font-bold px-2 py-1 rounded-lg bg-white/10">Tutup</button>
             </div>
-            <input type="text" id="search-delete-customer" onkeyup="renderDeleteCustomerModalList()" placeholder="Cari nama atau kode toko yang ingin dihapus..." class="w-full text-xs border rounded-lg p-2 bg-slate-50 outline-none">
+            <input type="text" id="search-delete-customer" onkeyup="renderDeleteCustomerModalList()" placeholder="Cari nama atau kode toko yang ingin dihapus..." class="glass-input w-full text-xs rounded-xl p-2.5 outline-none">
             <div id="delete-customer-list" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1"></div>
         </div>
     </div>
 
-    <div id="modal-add-variant" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-xl">
-            <h3 class="font-bold text-sm text-slate-800">Tambah Varian Es Krim Baru</h3>
-            <div class="space-y-2 text-xs">
+    <div id="modal-add-variant" class="hidden fixed inset-0 bg-black/65 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-thick rounded-3xl p-5 max-w-sm w-full space-y-3">
+            <h3 class="font-bold text-sm text-white">Tambah Varian Es Krim Baru</h3>
+            <div class="space-y-2.5 text-xs">
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Kode SKU *</label>
-                    <input type="text" id="new-var-sku" placeholder="Contoh: 560" class="w-full border rounded-lg p-2">
+                    <label class="block font-medium text-slate-300 mb-1">Kode SKU *</label>
+                    <input type="text" id="new-var-sku" placeholder="Contoh: 560" class="glass-input w-full rounded-xl p-2.5 outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Nama Varian *</label>
-                    <input type="text" id="new-var-name" placeholder="Nama Es Krim" class="w-full border rounded-lg p-2">
+                    <label class="block font-medium text-slate-300 mb-1">Nama Varian *</label>
+                    <input type="text" id="new-var-name" placeholder="Nama Es Krim" class="glass-input w-full rounded-xl p-2.5 outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Harga Satuan (Rp) *</label>
-                    <input type="number" id="new-var-price" placeholder="95000" class="w-full border rounded-lg p-2">
+                    <label class="block font-medium text-slate-300 mb-1">Harga Satuan (Rp) *</label>
+                    <input type="number" id="new-var-price" placeholder="95000" class="glass-input w-full rounded-xl p-2.5 outline-none">
                 </div>
                 <div>
-                    <label class="block font-medium text-slate-600 mb-1">Stok Awal (Karton)</label>
-                    <input type="number" id="new-var-stock" value="0" class="w-full border rounded-lg p-2">
+                    <label class="block font-medium text-slate-300 mb-1">Stok Awal (Karton)</label>
+                    <input type="number" id="new-var-stock" value="0" class="glass-input w-full rounded-xl p-2.5 outline-none">
                 </div>
             </div>
             <div class="flex gap-2 pt-2">
-                <button onclick="closeAddVariantModal()" class="flex-1 bg-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl">Batal</button>
-                <button onclick="askConfirmAddVariant()" class="flex-1 bg-emerald-600 text-white text-xs font-bold py-2 rounded-xl">Simpan</button>
+                <button onclick="closeAddVariantModal()" class="flex-1 bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold py-2.5 rounded-2xl">Batal</button>
+                <button onclick="askConfirmAddVariant()" class="flex-1 bg-emerald-500/80 hover:bg-emerald-600 text-white border border-white/20 text-xs font-bold py-2.5 rounded-2xl">Simpan</button>
             </div>
         </div>
     </div>
 
-    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-2xl text-center">
-            <div class="w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-1">
+    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass-thick rounded-3xl p-5 max-w-sm w-full space-y-3 text-center">
+            <div class="w-12 h-12 bg-rose-500/20 text-rose-400 border border-rose-400/35 rounded-full flex items-center justify-center mx-auto mb-1">
                 <i data-lucide="alert-triangle" class="w-6 h-6"></i>
             </div>
-            <h3 id="confirm-title" class="font-bold text-sm text-slate-800">Konfirmasi</h3>
-            <p id="confirm-message" class="text-xs text-slate-500 leading-relaxed"></p>
+            <h3 id="confirm-title" class="font-bold text-sm text-white">Konfirmasi</h3>
+            <p id="confirm-message" class="text-xs text-slate-300 leading-relaxed"></p>
             <div class="flex gap-2 pt-2">
-                <button onclick="closeConfirmModal(false)" class="flex-1 bg-slate-200 text-slate-700 text-xs font-bold py-2.5 rounded-xl">Batal</button>
-                <button id="confirm-yes-btn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl shadow">Ya, Lanjutkan</button>
+                <button onclick="closeConfirmModal(false)" class="flex-1 bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 text-xs font-bold py-2.5 rounded-2xl">Batal</button>
+                <button id="confirm-yes-btn" class="flex-1 bg-gradient-to-r from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 text-white border border-white/20 text-xs font-bold py-2.5 rounded-2xl shadow-lg">Ya, Lanjutkan</button>
             </div>
         </div>
     </div>
@@ -645,10 +856,6 @@
         let memoryAuth = false;
         let isSendingWA = false;
 
-        /**
-         * Stores authentication state in memory and sessionStorage so opening a new tab/session
-         * or logging out prompts for the password reliably across mobile browsers.
-         */
         function setAuthSession(status) {
             memoryAuth = status;
             try {
@@ -736,36 +943,64 @@
             }
         }
 
+        function updateDockActiveState(screenName, subKey = '') {
+            const dockMap = {
+                kunjungan: document.getElementById('dock-btn-kunjungan'),
+                stock: document.getElementById('dock-btn-stock'),
+                toko: document.getElementById('dock-btn-toko'),
+                admin: document.getElementById('dock-btn-admin')
+            };
+
+            Object.values(dockMap).forEach(btn => {
+                if (btn) btn.className = 'flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-medium text-slate-300 hover:text-white transition';
+            });
+
+            if (screenName === 'operasional') {
+                if (subKey === 'stock' && dockMap.stock) {
+                    dockMap.stock.className = 'flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-bold text-amber-300 bg-amber-500/20 border border-amber-400/35 shadow-sm transition';
+                } else if (dockMap.kunjungan) {
+                    dockMap.kunjungan.className = 'flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-bold text-rose-300 bg-rose-500/20 border border-rose-400/35 shadow-sm transition';
+                }
+            } else if (screenName === 'laporan') {
+                if (subKey === 'admin' && dockMap.admin) {
+                    dockMap.admin.className = 'flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-bold text-indigo-300 bg-indigo-500/25 border border-indigo-400/35 shadow-sm transition';
+                } else if (dockMap.toko) {
+                    dockMap.toko.className = 'flex-1 py-1.5 px-2 rounded-2xl flex flex-col items-center gap-0.5 text-[10px] font-bold text-sky-300 bg-sky-500/20 border border-sky-400/35 shadow-sm transition';
+                }
+            }
+        }
+
         function updateDrawerActiveState(screenName, subKey = '') {
             const opBtn = document.getElementById('drawer-acc-op-btn');
             const repBtn = document.getElementById('drawer-acc-rep-btn');
             if (!opBtn || !repBtn) return;
 
-            // Reset subnav styles
             ['subnav-op-kunjungan', 'subnav-op-stock', 'subnav-rep-toko', 'subnav-rep-bulanan', 'subnav-rep-tahunan', 'subnav-rep-admin'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-50 flex items-center gap-2 text-left transition';
+                if (el) el.className = 'w-full px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 flex items-center gap-2 text-left transition';
             });
 
             if (screenName === 'operasional') {
-                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-rose-50 text-rose-700';
-                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700';
+                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-rose-500/20 text-rose-200';
+                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-white/10 text-slate-200';
                 document.getElementById('drawer-acc-op-body')?.classList.remove('hidden');
                 document.getElementById('drawer-acc-op-icon')?.classList.add('rotate-180');
 
                 const activeSubId = subKey === 'stock' ? 'subnav-op-stock' : 'subnav-op-kunjungan';
                 const activeSub = document.getElementById(activeSubId);
-                if (activeSub) activeSub.className = 'w-full px-3 py-2 rounded-lg text-xs font-bold text-rose-700 bg-rose-50/80 flex items-center gap-2 text-left transition';
+                if (activeSub) activeSub.className = 'w-full px-3 py-2.5 rounded-xl text-xs font-bold text-rose-200 bg-rose-500/25 border border-rose-400/30 flex items-center gap-2 text-left transition';
             } else if (screenName === 'laporan') {
-                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-blue-50 text-blue-700';
-                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-slate-50 text-slate-700';
+                repBtn.className = 'w-full p-3 transition flex items-center justify-between text-left bg-sky-500/20 text-sky-200';
+                opBtn.className = 'w-full p-3 transition flex items-center justify-between text-left hover:bg-white/10 text-slate-200';
                 document.getElementById('drawer-acc-rep-body')?.classList.remove('hidden');
                 document.getElementById('drawer-acc-rep-icon')?.classList.add('rotate-180');
 
                 const activeSubId = `subnav-rep-${subKey || 'toko'}`;
                 const activeSub = document.getElementById(activeSubId);
-                if (activeSub) activeSub.className = 'w-full px-3 py-2 rounded-lg text-xs font-bold text-blue-700 bg-blue-50/80 flex items-center gap-2 text-left transition';
+                if (activeSub) activeSub.className = 'w-full px-3 py-2.5 rounded-xl text-xs font-bold text-sky-200 bg-sky-500/25 border border-sky-400/30 flex items-center gap-2 text-left transition';
             }
+
+            updateDockActiveState(screenName, subKey);
         }
 
         function navigateOperational(subTab) {
@@ -784,9 +1019,11 @@
             const loginScreen = document.getElementById('login-screen');
             const opScreen = document.getElementById('screen-operasional');
             const repScreen = document.getElementById('screen-laporan');
+            const dock = document.getElementById('floating-glass-dock');
 
             if (isAuth) {
                 if (loginScreen) loginScreen.classList.add('hidden');
+                if (dock) dock.classList.remove('hidden');
                 if (opScreen && repScreen && opScreen.classList.contains('hidden') && repScreen.classList.contains('hidden')) {
                     navigateOperational('pelanggan');
                 }
@@ -795,6 +1032,7 @@
                 if (loginScreen) loginScreen.classList.remove('hidden');
                 if (opScreen) opScreen.classList.add('hidden');
                 if (repScreen) repScreen.classList.add('hidden');
+                if (dock) dock.classList.add('hidden');
                 const passInput = document.getElementById('passwordInput');
                 if (passInput) passInput.value = '';
             }
@@ -1125,12 +1363,12 @@
             if (!btn) return;
             if (stateHistory.length > 0) {
                 btn.disabled = false;
-                btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-rose-800/40', 'text-rose-300');
-                btn.classList.add('bg-rose-800', 'text-rose-100');
+                btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-white/5', 'text-slate-400');
+                btn.classList.add('bg-white/15', 'text-white');
             } else {
                 btn.disabled = true;
-                btn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-rose-800/40', 'text-rose-300');
-                btn.classList.remove('bg-rose-800', 'text-rose-100');
+                btn.classList.add('opacity-50', 'cursor-not-allowed', 'bg-white/5', 'text-slate-400');
+                btn.classList.remove('bg-white/15', 'text-white');
             }
         }
 
@@ -1244,7 +1482,7 @@
                 const elTab = document.getElementById('tab-' + t);
                 const elBtn = document.getElementById('btn-tab-' + t);
                 if (elTab) elTab.classList.add('hidden');
-                if (elBtn) elBtn.className = 'flex-1 py-2.5 px-2 rounded-lg transition text-slate-600 flex items-center justify-center gap-1 whitespace-nowrap bg-transparent';
+                if (elBtn) elBtn.className = 'flex-1 py-2.5 px-2 rounded-xl transition text-slate-300 hover:text-white flex items-center justify-center gap-1 whitespace-nowrap bg-transparent';
             });
             
             const activeTab = document.getElementById('tab-' + tab);
@@ -1260,8 +1498,10 @@
                 }
             }
 
-            let bg = tab === 'wa' ? 'bg-emerald-600' : 'bg-rose-600';
-            if (activeBtn) activeBtn.className = `flex-1 py-2.5 px-2 rounded-lg transition text-white flex items-center justify-center gap-1 whitespace-nowrap shadow ${bg}`;
+            let bg = tab === 'wa'
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-600 shadow-emerald-500/25'
+                : 'bg-gradient-to-r from-rose-500 to-red-600 shadow-rose-500/25';
+            if (activeBtn) activeBtn.className = `flex-1 py-2.5 px-2 rounded-xl transition text-white flex items-center justify-center gap-1 whitespace-nowrap shadow-md border border-white/25 ${bg}`;
             
             updateDrawerActiveState('operasional', tab);
 
@@ -1273,7 +1513,9 @@
             let html = '';
             availableDays.forEach(d => {
                 const active = (currentDayFilter === d);
-                const cls = active ? 'px-3 py-1.5 rounded-lg font-bold bg-blue-600 text-white whitespace-nowrap shadow' : 'px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-700 whitespace-nowrap hover:bg-slate-200';
+                const cls = active
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-sky-500/80 text-white whitespace-nowrap shadow-md shadow-sky-500/25 border border-white/25'
+                    : 'px-3 py-1.5 rounded-xl font-medium bg-white/5 text-slate-300 border border-white/10 whitespace-nowrap hover:bg-white/15';
                 html += `<button onclick="filterDay('${d}')" class="${cls}">${d}</button>`;
             });
             document.getElementById('day-buttons-container').innerHTML = html;
@@ -1356,15 +1598,15 @@
             customers.forEach(c => {
                 if (c.name.toLowerCase().includes(q) || c.code.toLowerCase().includes(q) || c.village.toLowerCase().includes(q)) {
                     html += `
-                    <div class="flex justify-between items-center p-2.5 border rounded-lg bg-slate-50 text-xs">
+                    <div class="flex justify-between items-center p-2.5 glass-recessed rounded-2xl text-xs">
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-1.5 py-0.5 rounded">${c.area}</span>
-                                <span class="font-bold text-slate-800">${c.code} - ${c.name}</span>
+                                <span class="bg-sky-500/25 text-sky-300 border border-sky-400/30 text-[9px] font-bold px-1.5 py-0.5 rounded-md">${c.area}</span>
+                                <span class="font-bold text-white">${c.code} - ${c.name}</span>
                             </div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Desa: ${c.village} | Freezer: ${c.freezer}</div>
+                            <div class="text-[10px] text-slate-300/80 mt-0.5">Desa: ${c.village} | Freezer: ${c.freezer}</div>
                         </div>
-                        <button onclick="askDeleteCustomer('${c.code}', '${c.name}')" class="bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1.5 rounded font-bold shadow text-[10px] flex items-center gap-1">
+                        <button onclick="askDeleteCustomer('${c.code}', '${c.name}')" class="bg-rose-500/80 hover:bg-rose-600 text-white px-2.5 py-1.5 rounded-xl font-bold shadow text-[10px] flex items-center gap-1 border border-white/20">
                             <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
                         </button>
                     </div>`;
@@ -1395,16 +1637,16 @@
                 
                 if (matchDay && matchSearch) {
                     html += `
-                    <div class="flex justify-between items-center p-2.5 border rounded-lg bg-white text-xs hover:bg-slate-50 shadow-sm">
+                    <div class="flex justify-between items-center p-3 glass-recessed rounded-2xl text-xs hover:bg-white/[0.08] transition">
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-1.5 py-0.5 rounded">${c.area}</span>
-                                <span class="font-bold text-slate-800">${c.code} - ${c.name}</span>
+                                <span class="bg-sky-500/25 text-sky-300 border border-sky-400/30 text-[9px] font-bold px-1.5 py-0.5 rounded-md">${c.area}</span>
+                                <span class="font-bold text-white">${c.code} - ${c.name}</span>
                             </div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Freezer: ${c.freezer} | Desa: ${c.village}</div>
-                            <div class="text-[10px] text-slate-500">No HP: ${c.phone}</div>
+                            <div class="text-[10px] text-slate-300/80 mt-0.5">Freezer: ${c.freezer} | Desa: ${c.village}</div>
+                            <div class="text-[10px] text-slate-400">No HP: ${c.phone}</div>
                         </div>
-                        <button onclick="selectCustomer('${c.area}', '${c.code}', '${c.name}', '${c.freezer}')" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg font-bold shadow">Pilih</button>
+                        <button onclick="selectCustomer('${c.area}', '${c.code}', '${c.name}', '${c.freezer}')" class="bg-sky-500/80 hover:bg-sky-600 text-white px-3.5 py-2 rounded-xl font-bold shadow border border-white/20">Pilih</button>
                     </div>`;
                 }
             });
@@ -1542,21 +1784,21 @@
                     const used = orderQty[p.sku] || 0;
                     const rem = stock - used;
                     html += `
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center p-2.5 border-b text-xs gap-2 bg-white rounded-lg mb-1 shadow-sm">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 glass-recessed rounded-2xl text-xs gap-2 mb-1.5">
                         <div>
-                            <span class="font-bold text-slate-800">[${p.sku}] ${p.name}</span>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-rose-600 font-medium">Rp</span>
-                                <input type="number" value="${p.price}" onchange="updatePrice('${p.sku}', this.value)" class="w-24 border rounded px-1.5 py-0.5 text-xs font-bold text-rose-600 outline-none">
+                            <span class="font-bold text-white">[${p.sku}] ${p.name}</span>
+                            <div class="flex items-center gap-1.5 mt-1">
+                                <span class="text-rose-300 font-medium">Rp</span>
+                                <input type="number" value="${p.price}" onchange="updatePrice('${p.sku}', this.value)" class="glass-input w-24 rounded-lg px-2 py-0.5 text-xs font-bold text-rose-300 outline-none">
                             </div>
                         </div>
                         <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                            <span class="text-[10px] text-slate-500">Sisa: <span class="${rem>0?'text-emerald-600':'text-rose-600'} font-bold">${rem}</span></span>
-                            <div class="flex items-center gap-1">
-                                <span class="text-[10px] text-slate-500 font-medium">Stok:</span>
-                                <input type="number" min="0" value="${stock}" onchange="setStock('${p.sku}', this.value)" class="w-16 border rounded text-center py-1 font-bold text-slate-800 bg-slate-50">
+                            <span class="text-[10px] text-slate-300">Sisa: <span class="${rem>0?'text-emerald-400':'text-rose-400'} font-bold">${rem}</span></span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] text-slate-300 font-medium">Stok:</span>
+                                <input type="number" min="0" value="${stock}" onchange="setStock('${p.sku}', this.value)" class="glass-input w-16 rounded-xl text-center py-1 font-bold text-white outline-none">
                             </div>
-                            <button onclick="deleteVariant('${p.sku}')" class="bg-rose-100 hover:bg-rose-200 text-rose-600 p-1.5 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                            <button onclick="deleteVariant('${p.sku}')" class="bg-rose-500/20 hover:bg-rose-500/35 text-rose-300 border border-rose-400/30 p-1.5 rounded-xl"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </div>
                     </div>`;
                 }
@@ -1568,21 +1810,21 @@
         function renderPhotoSlots() {
             let html = '';
             for (let i = 1; i <= 6; i++) {
-                let imgHtml = photos[i] ? `<img src="${photos[i]}" class="w-full h-full object-cover rounded-md">` : `<div class="text-[9px] text-slate-400 text-center px-1">Belum ada foto</div>`;
-                let btnSimpan = photos[i] ? `<a href="${photos[i]}" download="Aice_Audit_${i}_${Date.now()}.jpg" class="bg-blue-600 hover:bg-blue-700 text-white text-[8px] py-1 px-1.5 rounded font-bold flex items-center justify-center gap-0.5"><i data-lucide="download" class="w-2.5 h-2.5"></i> Simpan</a>` : '';
+                let imgHtml = photos[i] ? `<img src="${photos[i]}" class="w-full h-full object-cover rounded-xl">` : `<div class="text-[9px] text-slate-400 text-center px-1">Belum ada foto</div>`;
+                let btnSimpan = photos[i] ? `<a href="${photos[i]}" download="Aice_Audit_${i}_${Date.now()}.jpg" class="bg-sky-500/80 hover:bg-sky-600 text-white text-[8px] py-1 px-1.5 rounded-lg font-bold flex items-center justify-center gap-0.5"><i data-lucide="download" class="w-2.5 h-2.5"></i> Simpan</a>` : '';
                 
                 html += `
-                <div class="border rounded-lg p-2 bg-white shadow-sm space-y-1.5">
+                <div class="glass-recessed rounded-2xl p-2 space-y-1.5">
                     <div class="flex justify-between items-center">
-                        <span class="text-[10px] font-bold text-slate-800 truncate">${photoTitles[i-1]}</span>
-                        ${photos[i] ? '<span class="bg-emerald-100 text-emerald-800 text-[8px] font-bold px-1.5 py-0.2 rounded-full">OK</span>' : ''}
+                        <span class="text-[10px] font-bold text-white truncate">${photoTitles[i-1]}</span>
+                        ${photos[i] ? '<span class="bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[8px] font-bold px-1.5 py-0.2 rounded-full">OK</span>' : ''}
                     </div>
-                    <div class="w-full h-28 bg-slate-100 rounded-md flex items-center justify-center relative overflow-hidden border shadow-inner">${imgHtml}</div>
+                    <div class="w-full h-28 bg-black/30 rounded-xl flex items-center justify-center relative overflow-hidden border border-white/10">${imgHtml}</div>
                     <div class="flex gap-1 pt-0.5">
                         <input type="file" id="cam-${i}" accept="image/*" capture="${i===2?'user':'environment'}" class="hidden" onchange="loadPhoto(${i}, event)">
                         <input type="file" id="gal-${i}" accept="image/*" class="hidden" onchange="loadPhoto(${i}, event)">
-                        <button onclick="document.getElementById('cam-${i}').click()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-[9px] py-1 rounded font-medium">Kamera</button>
-                        <button onclick="document.getElementById('gal-${i}').click()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-[9px] py-1 rounded font-medium">Galeri</button>
+                        <button onclick="document.getElementById('cam-${i}').click()" class="flex-1 bg-white/15 hover:bg-white/25 text-white border border-white/15 text-[9px] py-1 rounded-lg font-medium">Kamera</button>
+                        <button onclick="document.getElementById('gal-${i}').click()" class="flex-1 bg-rose-500/75 hover:bg-rose-600 text-white text-[9px] py-1 rounded-lg font-medium">Galeri</button>
                         ${btnSimpan}
                     </div>
                 </div>`;
@@ -1660,20 +1902,20 @@
                 if (max > 0 && (p.name.toLowerCase().includes(q) || p.sku.includes(q))) {
                     const qty = orderQty[p.sku] || 0;
                     if (qty > 0) {
-                        summaryHtml += `<div class="flex justify-between"><span>${no++}. [${p.sku}] ${p.name}</span> <span class="font-bold">${qty} Dus (Rp ${(qty*p.price).toLocaleString('id-ID')})</span></div>`;
+                        summaryHtml += `<div class="flex justify-between"><span>${no++}. [${p.sku}] ${p.name}</span> <span class="font-bold text-white">${qty} Dus (Rp ${(qty*p.price).toLocaleString('id-ID')})</span></div>`;
                     }
                     tDus += qty; tHarga += qty * p.price;
                     html += `
-                    <div class="flex justify-between items-center p-2 border-b text-xs hover:bg-slate-50">
+                    <div class="flex justify-between items-center p-2.5 glass-recessed rounded-2xl text-xs hover:bg-white/[0.08] transition">
                         <div>
-                            <span class="font-bold">[${p.sku}] ${p.name}</span>
-                            <div class="text-[10px] text-rose-600">Rp ${(p.price).toLocaleString('id-ID')}</div>
-                            <div class="text-[10px] text-slate-500">Stok: ${max-qty} Dus</div>
+                            <span class="font-bold text-white">[${p.sku}] ${p.name}</span>
+                            <div class="text-[10px] text-rose-300">Rp ${(p.price).toLocaleString('id-ID')}</div>
+                            <div class="text-[10px] text-slate-300/80">Stok: ${max-qty} Dus</div>
                         </div>
-                        <div class="flex items-center gap-1">
-                            <button onclick="changeOrder('${p.sku}', -1)" class="w-7 h-7 bg-slate-200 rounded font-bold">-</button>
-                            <span class="w-6 text-center font-bold">${qty}</span>
-                            <button onclick="changeOrder('${p.sku}', 1)" class="w-7 h-7 ${qty>=max?'bg-slate-200':'bg-rose-600 text-white'} rounded font-bold">+</button>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeOrder('${p.sku}', -1)" class="w-8 h-8 bg-white/10 hover:bg-white/20 text-white border border-white/15 rounded-xl font-bold">-</button>
+                            <span class="w-6 text-center font-bold text-white">${qty}</span>
+                            <button onclick="changeOrder('${p.sku}', 1)" class="w-8 h-8 ${qty>=max?'bg-white/5 text-slate-500':'bg-rose-500/80 hover:bg-rose-600 text-white shadow'} rounded-xl font-bold">+</button>
                         </div>
                     </div>`;
                 }
@@ -1753,10 +1995,6 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             return new File([u8arr], fileName, { type: mime });
         }
 
-        /**
-         * Commits order records and resets orderQty + increments daily-visit reliably
-         * across devices before invoking Web Share or wa.me fallback.
-         */
         async function sendWA() {
             if (isSendingWA) return;
             isSendingWA = true;
@@ -1947,7 +2185,9 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
             let html = '';
             availableDays.forEach(d => {
                 const active = (reportDayFilter === d);
-                const cls = active ? 'px-3 py-1.5 rounded-lg font-bold bg-blue-600 text-white whitespace-nowrap shadow' : 'px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-700 whitespace-nowrap hover:bg-slate-200';
+                const cls = active
+                    ? 'px-3 py-1.5 rounded-xl font-bold bg-sky-500/80 text-white whitespace-nowrap shadow-md shadow-sky-500/25 border border-white/25'
+                    : 'px-3 py-1.5 rounded-xl font-medium bg-white/5 text-slate-300 border border-white/10 whitespace-nowrap hover:bg-white/15';
                 html += `<button onclick="filterReportDay('${d}')" class="${cls}">${d}</button>`;
             });
             document.getElementById('report-day-buttons').innerHTML = html;
@@ -2005,7 +2245,7 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
 
             let html = '';
             if (filteredCustomers.length === 0) {
-                html = '<div class="bg-white p-6 rounded-xl text-center text-xs text-slate-400 border">Tidak ada data toko untuk hari ' + reportDayFilter + '</div>';
+                html = '<div class="glass-card p-6 rounded-3xl text-center text-xs text-slate-400">Tidak ada data toko untuk hari ' + reportDayFilter + '</div>';
             }
 
             filteredCustomers.forEach(cust => {
@@ -2024,61 +2264,61 @@ _Pesan Ini di Kirim Otomatis via AppOrder by FoliumtechID_`;
                 if (wData[activeWeekTab]?.items && Object.keys(wData[activeWeekTab].items).length > 0) {
                     for (let sku in wData[activeWeekTab].items) {
                         let itm = wData[activeWeekTab].items[sku];
-                        weekItemsHtml += `<div class="text-[10px] text-slate-700 pl-2 py-1 border-b border-slate-100 flex justify-between"><span>- ${itm.name} (${sku})</span> <span class="font-bold text-slate-900">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
+                        weekItemsHtml += `<div class="text-[10px] text-slate-200 pl-2 py-1 border-b border-white/10 flex justify-between"><span>- ${itm.name} (${sku})</span> <span class="font-bold text-white">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
                     }
                 } else {
                     weekItemsHtml = `<div class="text-[10px] text-slate-400 italic py-3 text-center">Tidak ada rincian varian terperinci di Minggu ${activeWeekTab} (atau diinput sebagai rekap box manual).</div>`;
                 }
 
                 html += `
-                <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-start border-b pb-2">
+                <div class="glass-card p-4 rounded-3xl space-y-3">
+                    <div class="flex justify-between items-start border-b border-white/10 pb-2.5">
                         <div>
                             <div class="flex items-center gap-1.5">
-                                <span class="bg-blue-100 text-blue-800 text-[9px] font-bold px-1.5 py-0.5 rounded">${cust.area}</span>
-                                <span class="font-bold text-slate-800 text-xs cursor-pointer hover:text-blue-600" onclick="toggleStoreDetail('${cust.code}')">${cust.code} - ${cust.name} (Klik Detail)</span>
+                                <span class="bg-sky-500/25 text-sky-300 border border-sky-400/30 text-[9px] font-bold px-1.5 py-0.5 rounded-md">${cust.area}</span>
+                                <span class="font-bold text-white text-xs cursor-pointer hover:text-sky-300" onclick="toggleStoreDetail('${cust.code}')">${cust.code} - ${cust.name} (Klik Detail)</span>
                             </div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Freezer: ${cust.freezer} | Desa: ${cust.village} | Periode: ${month} ${year}</div>
+                            <div class="text-[10px] text-slate-300/80 mt-0.5">Freezer: ${cust.freezer} | Desa: ${cust.village} | Periode: ${month} ${year}</div>
                         </div>
                         <div class="flex items-center gap-2">
                             <div class="text-right">
                                 <span class="text-[10px] text-slate-400 block">Total Bulanan</span>
-                                <span class="font-bold text-xs text-rose-600">${monthlyDus} Box (Rp ${Math.round(monthlyRp).toLocaleString('id-ID')})</span>
+                                <span class="font-bold text-xs text-rose-300">${monthlyDus} Box (Rp ${Math.round(monthlyRp).toLocaleString('id-ID')})</span>
                             </div>
-                            <button onclick="sendStoreReportWA('${cust.code}', '${cust.name}', '${cust.area}', '${month} ${year}')" class="bg-emerald-600 hover:bg-emerald-700 text-white p-2 rounded-lg shadow" title="Kirim Laporan WA Toko">
+                            <button onclick="sendStoreReportWA('${cust.code}', '${cust.name}', '${cust.area}', '${month} ${year}')" class="bg-emerald-500/80 hover:bg-emerald-600 text-white p-2 rounded-xl shadow border border-white/20" title="Kirim Laporan WA Toko">
                                 <i data-lucide="send" class="w-3.5 h-3.5"></i>
                             </button>
                         </div>
                     </div>
 
                     <div>
-                        <span class="text-[10px] font-bold text-slate-600 block mb-1">Input Box per Minggu (Tanpa Rupiah Manual):</span>
+                        <span class="text-[10px] font-bold text-slate-300 block mb-1.5">Input Box per Minggu (Tanpa Rupiah Manual):</span>
                         <div class="grid grid-cols-5 gap-1.5 text-center text-[10px]">
                             ${[1,2,3,4,5].map(w => `
-                                <div class="bg-slate-50 p-1.5 rounded border space-y-1">
-                                    <span class="font-bold text-slate-600 block">Mgg ${w}</span>
-                                    <input type="number" min="0" value="${wData[w].dus || 0}" onchange="updateManualStoreWeek('${cust.code}', ${w}, this.value)" class="w-full text-center border rounded p-1 text-xs font-bold text-slate-800 bg-white" placeholder="Box">
+                                <div class="glass-recessed p-1.5 rounded-xl space-y-1">
+                                    <span class="font-bold text-slate-300 block">Mgg ${w}</span>
+                                    <input type="number" min="0" value="${wData[w].dus || 0}" onchange="updateManualStoreWeek('${cust.code}', ${w}, this.value)" class="glass-input w-full text-center rounded-lg p-1 text-xs font-bold text-white outline-none" placeholder="Box">
                                 </div>
                             `).join('')}
                         </div>
                     </div>
 
-                    <div id="store-detail-${cust.code}" class="hidden bg-slate-50 border p-3 rounded-lg space-y-2.5 mt-2">
-                        <div class="text-[11px] font-bold text-slate-800 border-b pb-1 flex justify-between items-center">
+                    <div id="store-detail-${cust.code}" class="hidden glass-recessed p-3 rounded-2xl space-y-2.5 mt-2">
+                        <div class="text-[11px] font-bold text-white border-b border-white/10 pb-1 flex justify-between items-center">
                             <span>Rincian Omzet &amp; Varian per Minggu:</span>
-                            <span class="text-[9px] text-rose-600 font-bold">Total: Rp ${Math.round(monthlyRp).toLocaleString('id-ID')}</span>
+                            <span class="text-[9px] text-rose-300 font-bold">Total: Rp ${Math.round(monthlyRp).toLocaleString('id-ID')}</span>
                         </div>
                         
                         <div class="flex gap-1">
                             ${[1,2,3,4,5].map(w => `
-                                <button onclick="switchStoreWeekDetail('${cust.code}', ${w})" class="flex-1 py-1 text-[10px] font-bold rounded ${activeWeekTab === w ? 'bg-blue-600 text-white shadow' : 'bg-white border text-slate-700 hover:bg-slate-100'}">Mgg ${w}</button>
+                                <button onclick="switchStoreWeekDetail('${cust.code}', ${w})" class="flex-1 py-1.5 text-[10px] font-bold rounded-xl ${activeWeekTab === w ? 'bg-sky-500/80 text-white shadow border border-white/20' : 'bg-white/5 border border-white/10 text-slate-300 hover:bg-white/15'}">Mgg ${w}</button>
                             `).join('')}
                         </div>
 
-                        <div class="bg-white p-2.5 rounded border space-y-1">
-                            <div class="flex justify-between items-center text-[10px] font-bold text-slate-800 border-b pb-1">
+                        <div class="bg-black/20 p-2.5 rounded-xl border border-white/10 space-y-1">
+                            <div class="flex justify-between items-center text-[10px] font-bold text-white border-b border-white/10 pb-1">
                                 <span>Rincian Minggu ${activeWeekTab}:</span>
-                                <span class="text-rose-600">${wData[activeWeekTab]?.dus || 0} Box (Rp ${Math.round(wData[activeWeekTab]?.rp || 0).toLocaleString('id-ID')})</span>
+                                <span class="text-rose-300">${wData[activeWeekTab]?.dus || 0} Box (Rp ${Math.round(wData[activeWeekTab]?.rp || 0).toLocaleString('id-ID')})</span>
                             </div>
                             <div class="max-h-40 overflow-y-auto custom-scrollbar space-y-1 pr-1">
                                 ${weekItemsHtml}
@@ -2212,9 +2452,9 @@ _by Maulani_`;
             let weeklyGridHtml = '';
             for (let w = 1; w <= 5; w++) {
                 weeklyGridHtml += `
-                <div class="bg-slate-50 p-2 rounded border">
-                    <span class="font-bold text-slate-500 block">Mgg ${w}</span>
-                    <span class="text-slate-800 font-bold text-xs">${monthlyWeekly[w].dus} Box</span>
+                <div class="glass-recessed p-2 rounded-xl">
+                    <span class="font-bold text-slate-300 block">Mgg ${w}</span>
+                    <span class="text-white font-bold text-xs">${monthlyWeekly[w].dus} Box</span>
                 </div>`;
             }
             document.getElementById('monthly-weekly-grid').innerHTML = weeklyGridHtml;
@@ -2223,9 +2463,9 @@ _by Maulani_`;
             ['SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'].forEach(day => {
                 let b = monthlyDaily[day] || 0;
                 monthlyDailyHtml += `
-                <div class="bg-slate-50 p-2 rounded border flex justify-between items-center">
-                    <span class="font-medium text-slate-600">${day}</span>
-                    <span class="font-bold text-blue-600">${b} Box</span>
+                <div class="glass-recessed p-2.5 rounded-xl flex justify-between items-center">
+                    <span class="font-medium text-slate-300">${day}</span>
+                    <span class="font-bold text-sky-400">${b} Box</span>
                 </div>`;
             });
             document.getElementById('monthly-daily-grid').innerHTML = monthlyDailyHtml;
@@ -2234,7 +2474,7 @@ _by Maulani_`;
             let sortedMonthlySkus = Object.keys(monthlySkuMap).sort((a,b) => monthlySkuMap[b].qty - monthlySkuMap[a].qty);
             sortedMonthlySkus.forEach((sku, idx) => {
                 let itm = monthlySkuMap[sku];
-                monthlySkuHtml += `<div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-blue-700">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
+                monthlySkuHtml += `<div class="flex justify-between items-center p-2 glass-recessed rounded-xl text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-sky-300">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
             });
             if (monthlySkuHtml === '') monthlySkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian untuk bulan ' + selectedMonth + '</div>';
             document.getElementById('monthly-sku-summary').innerHTML = monthlySkuHtml;
@@ -2288,10 +2528,10 @@ _by Maulani_`;
                 let rpVal = annualMonthlyRp[idx] || 0;
                 let boxVal = annualMonthlyBox[idx] || 0;
                 annualMonthlyGridHtml += `
-                <div class="bg-slate-50 p-2 rounded border">
-                    <span class="font-bold text-slate-600 block">${mName}</span>
-                    <span class="text-indigo-600 font-bold text-xs">${boxVal} Box</span>
-                    <span class="text-[10px] text-slate-500 block">Rp ${Math.round(rpVal).toLocaleString('id-ID')}</span>
+                <div class="glass-recessed p-2.5 rounded-2xl">
+                    <span class="font-bold text-slate-200 block">${mName}</span>
+                    <span class="text-indigo-300 font-bold text-xs">${boxVal} Box</span>
+                    <span class="text-[10px] text-slate-400 block">Rp ${Math.round(rpVal).toLocaleString('id-ID')}</span>
                 </div>`;
             });
             document.getElementById('annual-monthly-grid').innerHTML = annualMonthlyGridHtml;
@@ -2302,10 +2542,10 @@ _by Maulani_`;
             let q4 = annualMonthlyRp[9] + annualMonthlyRp[10] + annualMonthlyRp[11];
 
             document.getElementById('sales-quarter-grid').innerHTML = `
-                <div class="bg-slate-50 p-2 rounded border flex justify-between"><span class="text-slate-500">Q1 (Jan-Mar)</span><span class="font-bold">Rp ${Math.round(q1).toLocaleString('id-ID')}</span></div>
-                <div class="bg-slate-50 p-2 rounded border flex justify-between"><span class="text-slate-500">Q2 (Apr-Jun)</span><span class="font-bold">Rp ${Math.round(q2).toLocaleString('id-ID')}</span></div>
-                <div class="bg-slate-50 p-2 rounded border flex justify-between"><span class="text-slate-500">Q3 (Jul-Sep)</span><span class="font-bold">Rp ${Math.round(q3).toLocaleString('id-ID')}</span></div>
-                <div class="bg-slate-50 p-2 rounded border flex justify-between"><span class="text-slate-500">Q4 (Okt-Des)</span><span class="font-bold">Rp ${Math.round(q4).toLocaleString('id-ID')}</span></div>
+                <div class="glass-recessed p-2.5 rounded-xl flex justify-between"><span class="text-slate-300">Q1 (Jan-Mar)</span><span class="font-bold text-white">Rp ${Math.round(q1).toLocaleString('id-ID')}</span></div>
+                <div class="glass-recessed p-2.5 rounded-xl flex justify-between"><span class="text-slate-300">Q2 (Apr-Jun)</span><span class="font-bold text-white">Rp ${Math.round(q2).toLocaleString('id-ID')}</span></div>
+                <div class="glass-recessed p-2.5 rounded-xl flex justify-between"><span class="text-slate-300">Q3 (Jul-Sep)</span><span class="font-bold text-white">Rp ${Math.round(q3).toLocaleString('id-ID')}</span></div>
+                <div class="glass-recessed p-2.5 rounded-xl flex justify-between"><span class="text-slate-300">Q4 (Okt-Des)</span><span class="font-bold text-white">Rp ${Math.round(q4).toLocaleString('id-ID')}</span></div>
             `;
             document.getElementById('sales-annual-total').innerText = 'Rp ' + Math.round(annualTotalRp).toLocaleString('id-ID');
 
@@ -2313,7 +2553,7 @@ _by Maulani_`;
             let sortedAnnualSkus = Object.keys(annualSkuMap).sort((a,b) => annualSkuMap[b].qty - annualSkuMap[a].qty);
             sortedAnnualSkus.forEach((sku, idx) => {
                 let itm = annualSkuMap[sku];
-                annualSkuHtml += `<div class="flex justify-between items-center p-1.5 bg-slate-50 rounded border text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-indigo-700">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
+                annualSkuHtml += `<div class="flex justify-between items-center p-2 glass-recessed rounded-xl text-[10px]"><span><b>#${idx+1}</b> ${itm.name} (${sku})</span> <span class="font-bold text-indigo-300">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
             });
             if (annualSkuHtml === '') annualSkuHtml = '<div class="text-slate-400 italic text-center py-2">Belum ada rincian varian tahun ' + year + '</div>';
             document.getElementById('annual-sku-summary').innerHTML = annualSkuHtml;
@@ -2447,7 +2687,9 @@ _by Maulani_`;
             let dayBtnsHtml = '';
             ['SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'].forEach(day => {
                 const active = (adminReportDay === day);
-                const cls = active ? 'bg-indigo-600 text-white font-bold px-2.5 py-1.5 rounded-lg text-[11px] shadow whitespace-nowrap' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-2.5 py-1.5 rounded-lg text-[11px] whitespace-nowrap';
+                const cls = active
+                    ? 'bg-indigo-500/80 text-white font-bold px-3 py-1.5 rounded-xl text-[11px] shadow-md shadow-indigo-500/25 border border-white/25 whitespace-nowrap'
+                    : 'bg-white/5 hover:bg-white/15 text-slate-300 border border-white/10 font-medium px-3 py-1.5 rounded-xl text-[11px] whitespace-nowrap';
                 dayBtnsHtml += `<button onclick="setAdminReportDay('${day}')" class="${cls}">${day}</button>`;
             });
             document.getElementById('admin-day-selector').innerHTML = dayBtnsHtml;
@@ -2472,7 +2714,7 @@ _by Maulani_`;
                 if (log.items && Object.keys(log.items).length > 0) {
                     for (let sku in log.items) {
                         let itm = log.items[sku];
-                        itemsHtml += `<div class="text-[10px] text-slate-700 pl-2 py-0.5 flex justify-between border-b border-slate-100 last:border-0"><span>• [${sku}] ${itm.name}</span> <span class="font-bold text-slate-900">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
+                        itemsHtml += `<div class="text-[10px] text-slate-200 pl-2 py-0.5 flex justify-between border-b border-white/10 last:border-0"><span>• [${sku}] ${itm.name}</span> <span class="font-bold text-white">${itm.qty} Dus (Rp ${Math.round(itm.subtotal).toLocaleString('id-ID')})</span></div>`;
                         
                         if (!dayVariantMap[sku]) {
                             dayVariantMap[sku] = { name: itm.name, qty: 0, subtotal: 0 };
@@ -2485,26 +2727,26 @@ _by Maulani_`;
                 }
 
                 contentHtml += `
-                <div class="p-3 bg-white border border-slate-200 rounded-xl text-xs space-y-2 shadow-xs">
-                    <div class="flex justify-between items-start border-b border-slate-100 pb-1.5">
+                <div class="p-3.5 glass-recessed rounded-2xl text-xs space-y-2">
+                    <div class="flex justify-between items-start border-b border-white/10 pb-1.5">
                         <div>
-                            <div class="font-bold text-slate-800">${no++}. ${log.storeCode} - ${log.storeName}</div>
-                            <div class="text-[10px] text-slate-500">Jadwal Rute: ${log.scheduledArea || '-'} | Minggu Ke-${log.weekNum || 1}</div>
+                            <div class="font-bold text-white">${no++}. ${log.storeCode} - ${log.storeName}</div>
+                            <div class="text-[10px] text-slate-300/80">Jadwal Rute: ${log.scheduledArea || '-'} | Minggu Ke-${log.weekNum || 1}</div>
                         </div>
                         <div class="text-right">
-                            <span class="font-bold text-rose-600 block">${log.totalBox} Box</span>
-                            <span class="text-[10px] text-slate-600 font-medium">Rp ${Math.round(log.totalRp).toLocaleString('id-ID')}</span>
+                            <span class="font-bold text-rose-300 block">${log.totalBox} Box</span>
+                            <span class="text-[10px] text-slate-300 font-medium">Rp ${Math.round(log.totalRp).toLocaleString('id-ID')}</span>
                         </div>
                     </div>
-                    <div class="bg-slate-50 p-2 rounded-lg space-y-0.5">
-                        <div class="text-[10px] font-bold text-indigo-700 mb-1">Rincian Item / Varian Orderan:</div>
+                    <div class="bg-black/20 p-2.5 rounded-xl border border-white/10 space-y-0.5">
+                        <div class="text-[10px] font-bold text-indigo-300 mb-1">Rincian Item / Varian Orderan:</div>
                         ${itemsHtml}
                     </div>
                 </div>`;
             });
 
             if (contentHtml === '') {
-                contentHtml = '<div class="text-center text-xs text-slate-400 py-8 bg-slate-50 rounded-xl border border-dashed">Belum ada transaksi tercatat pada hari ' + adminReportDay + '.</div>';
+                contentHtml = '<div class="text-center text-xs text-slate-400 py-8 glass-recessed rounded-2xl border-dashed">Belum ada transaksi tercatat pada hari ' + adminReportDay + '.</div>';
             }
 
             let variantSummaryHtml = '';
@@ -2513,9 +2755,9 @@ _by Maulani_`;
                 sortedSkus.forEach((sku, idx) => {
                     const v = dayVariantMap[sku];
                     variantSummaryHtml += `
-                    <div class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-indigo-100 text-[10px]">
-                        <span class="font-medium text-slate-700"><b>${idx + 1}.</b> [${sku}] ${v.name}</span>
-                        <span class="font-bold text-indigo-700">${v.qty} Box (Rp ${Math.round(v.subtotal).toLocaleString('id-ID')})</span>
+                    <div class="flex justify-between items-center bg-black/20 px-3 py-2 rounded-xl border border-indigo-400/20 text-[10px]">
+                        <span class="font-medium text-slate-200"><b>${idx + 1}.</b> [${sku}] ${v.name}</span>
+                        <span class="font-bold text-indigo-300">${v.qty} Box (Rp ${Math.round(v.subtotal).toLocaleString('id-ID')})</span>
                     </div>`;
                 });
             } else {
@@ -2601,7 +2843,7 @@ _by Maulani_`;
         function showToast(msg, type='success') {
             const container = document.getElementById('toast');
             const toast = document.createElement('div');
-            toast.className = `p-3 rounded-xl shadow-lg text-xs font-bold text-white transition transform translate-y-2 ${type==='error'?'bg-rose-600':'bg-slate-900'}`;
+            toast.className = `p-3.5 rounded-2xl shadow-xl text-xs font-bold text-white backdrop-blur-2xl border transition transform translate-y-2 ${type==='error'?'bg-rose-600/85 border-rose-300/30':'bg-slate-900/85 border-white/20'}`;
             toast.innerText = msg;
             container.appendChild(toast);
             setTimeout(() => {
@@ -2609,7 +2851,66 @@ _by Maulani_`;
                 setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
+
+        // UI-ONLY: Interactive Finger Movement Spotlight & Menu Click Light Shimmer
+        (function initGlassLightEffects() {
+            const glowEl = document.getElementById('finger-light-glow');
+            let hideTimer = null;
+
+            function moveLight(x, y) {
+                if (!glowEl) return;
+                glowEl.style.setProperty('--touch-x', x + 'px');
+                glowEl.style.setProperty('--touch-y', y + 'px');
+                glowEl.style.opacity = '1';
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(() => {
+                    glowEl.style.opacity = '0';
+                }, 900);
+            }
+
+            function spawnTapBurst(x, y) {
+                const burst = document.createElement('div');
+                burst.className = 'tap-light-ripple';
+                burst.style.left = x + 'px';
+                burst.style.top = y + 'px';
+                document.body.appendChild(burst);
+                setTimeout(() => burst.remove(), 560);
+            }
+
+            window.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) {
+                    const t = e.touches[0];
+                    moveLight(t.clientX, t.clientY);
+                    spawnTapBurst(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) {
+                    const t = e.touches[0];
+                    moveLight(t.clientX, t.clientY);
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointermove', (e) => {
+                if (e.pointerType === 'mouse') {
+                    moveLight(e.clientX, e.clientY);
+                }
+            }, { passive: true });
+
+            document.addEventListener('click', (e) => {
+                if (e.clientX || e.clientY) {
+                    spawnTapBurst(e.clientX, e.clientY);
+                }
+                const btn = e.target.closest('button');
+                if (btn) {
+                    btn.classList.remove('menu-light-flash');
+                    void btn.offsetWidth;
+                    btn.classList.add('menu-light-flash');
+                    setTimeout(() => btn.classList.remove('menu-light-flash'), 550);
+                }
+            }, true);
+        })();
     </script>
 </body>
 </html>
-                
